@@ -170,9 +170,9 @@ body.host.banded .hv,body.host.banded .deck{padding-left:86px}
 @media(prefers-reduced-motion:reduce){body:not(.host) .m .opt,body:not(.host) .fb{animation:none}}
 
 /* ====== 3D 鏡頭推移文字卡（借 lyric video 手法，配色維持深藍） ====== */
-.stage{perspective:1300px;perspective-origin:40% 45%}
+.stage{perspective:1300px;perspective-origin:40% 45%}.cam{padding:0 2vw}
 .cam{transform-style:preserve-3d;animation:dolly 3.2s cubic-bezier(.15,.6,.2,1) both,drift 7s ease-in-out 3.2s infinite alternate}
-@keyframes drift{0%{transform:translateZ(0) rotateY(1deg) rotateX(0)}50%{transform:translate3d(-40px,-14px,110px) rotateY(-11deg) rotateX(4deg)}100%{transform:translate3d(30px,10px,-90px) rotateY(9deg) rotateX(-3deg)}}
+@keyframes drift{0%{transform:translateZ(0) rotateY(1deg) rotateX(0)}50%{transform:translate3d(-16px,-10px,80px) rotateY(-7deg) rotateX(3deg)}100%{transform:translate3d(20px,8px,-70px) rotateY(6deg) rotateX(-2deg)}}
 @keyframes dolly{from{transform:translateZ(-420px) rotateY(-12deg) rotateX(6deg)}to{transform:translateZ(0) rotateY(1deg) rotateX(0)}}
 .cam.exit{animation:pass .43s cubic-bezier(.6,0,1,.6) forwards}
 @keyframes pass{to{transform:translateZ(1100px) rotateX(-8deg);opacity:0;filter:blur(12px)}}
@@ -195,7 +195,9 @@ body.host .subt .pcard{text-shadow:-1px 0 rgba(255,69,69,.45),1px 0 rgba(0,255,2
 .vis.cut img,.vis.cut{box-shadow:none;border-radius:0;background:none}
 .vis.cut img{width:auto;max-width:100%;max-height:62vh;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 .m .vis.cut img{max-height:240px}
-.ava.pic{width:110px;height:110px;overflow:hidden;padding:0;border:3px solid rgba(255,255,255,.25)}.ava.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ava.pic{display:block;width:100%;height:clamp(130px,24vh,260px);overflow:hidden;padding:0;border:none;border-radius:0;background:none!important;margin:0 auto 6px}.ava.pic img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.people .ava.pic+h3{margin-top:0}
+.hv-main>div{overflow-x:hidden}
 .bub i{overflow:hidden}.bub i img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .portrait{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 12%;float:right;margin:0 0 8px 12px;background:#22405e;border:3px solid rgba(255,255,255,.2)}
 /* 片尾聲明 */
@@ -209,8 +211,8 @@ body.host .subt .pcard{text-shadow:-1px 0 rgba(255,69,69,.45),1px 0 rgba(0,255,2
 .chat{margin-top:18px;max-width:760px;background:rgba(10,26,44,.55);border:1px solid rgba(170,210,240,.18);border-radius:22px;padding:14px 18px 18px;backdrop-filter:blur(10px)}
 .chat-h{font-weight:700;color:#cfe3f2;font-size:18px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(170,210,240,.18);text-align:center}
 .bub{display:flex;gap:10px;align-items:flex-start;margin-top:12px;opacity:0;transform:translate3d(0,24px,-200px) rotateX(30deg);animation:bubin .55s cubic-bezier(.2,.9,.3,1.2) forwards}
-.bub i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:19px}
-.bub small{display:block;color:#9fb6c9;font-size:14px;margin-bottom:3px}
+.bub i{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:19px}
+.bub small{display:block;color:#cfe3f2;font-size:17px;font-weight:700;margin-bottom:3px}
 .bub p{margin:0;background:#f4f1ea;color:#16283a;padding:9px 14px;border-radius:4px 16px 16px 16px;font-size:clamp(17px,1.7vw,24px);line-height:1.45;font-weight:700}
 .bub.me{flex-direction:row-reverse;text-align:right}.bub.me p{background:#8fe3a8;border-radius:16px 4px 16px 16px}
 @keyframes bubin{to{opacity:1;transform:none}}
@@ -231,9 +233,9 @@ body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 <div class="wrap" id="app"><h1>清晨四點五十分的信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
-<script src="art.js?v=12201345"></script>
-<script src="sfx.js?v=12201345"></script>
-<script src="slides.js?v=12201345"></script>
+<script src="art.js?v=12201411"></script>
+<script src="sfx.js?v=12201411"></script>
+<script src="slides.js?v=12201411"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -302,7 +304,7 @@ const CH = [
 少的那盤是硬管。可是……美玉姐說她借走的是「軟管」。` },
 
  { id:'c2', sub:['forensic','phys'], links:{forensic:'構造與功能：氣管靠一圈圈軟骨環維持管腔暢通；食道是肌肉管，平常塌扁，靠肌肉蠕動推送食物。',phys:'壓力：吸氣時氣管內壓力比外界低，管壁要有硬的支撐才不會被壓扁，就像吸管或水管的螺旋圈。'}, title:'第二章｜隔壁的湯鍋',
-   story:`偵探們走到隔壁湯麵攤，美玉姐的大骨湯裡果然泡著一段管子。
+   story:`偵探們走到隔壁湯麵攤，美玉姐的女兒正在幫忙盛裝客人的麵。偵探們請她幫忙撈出她媽媽早上放進湯中煮的管狀物——大骨湯裡果然泡著一段管子。
 撈起來，旁邊再擺上阿春姨店裡還在的那盤軟管一起比。`,
    q:'美玉姐鍋裡那條是什麼？',
    opts:[
@@ -541,7 +543,7 @@ const subj=c=>c&&c.sub?c.sub.map(r=>`<span class="subj role-${r}">${SUBNAME[r]}<
 const linkBox=c=>c&&c.links?`<div class="links"><b>🔬 這一題和哪些科目有關？</b>${Object.entries(c.links).map(([r,t])=>`<div class="lk"><span class="subj" style="background:${RCOL[r]}">${SUBNAME[r]}</span> ${esc(t)}</div>`).join('')}</div>`:'';
 const IMG={p:'fridge',c1:'c1_float',c2:'tubes',c3:'jelly',c4:'uterus',c5a:'wrapped',end:'end_all'};
 const PORTRAIT={forensic:'xiaolin',chem:'ade',phys:'ajie',weather:'yuqing'};
-const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp?v=12201345" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
+const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp?v=12201411" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
 /* ============================== 主持人畫面 ============================== */
@@ -745,7 +747,7 @@ function player(room){
     }
     const R=ROLES[me.role];
     const roleCard=`<div class="card" style="border-top:8px solid var(--r-${me.role})">
-      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp?v=12201345" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
+      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp?v=12201411" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
       <span class="badge role-${me.role}">專長：${esc(R.sub)}</span><p>${esc(R.bg)}</p>
       <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
     const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下遇到相關的題目，會再提醒你對應的那一則。</p>${Q_CH.filter(i=>BG[me.role][CH[i].id]).map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
