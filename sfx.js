@@ -9,7 +9,13 @@ window.SFX = (()=>{
     return ac;
   }
   const later=(ms,f)=>timers.push(setTimeout(f,ms));
+  /* 真實音效檔：放在 sfx/ 資料夾，檔名＝音效名稱.mp3（例如 sfx/fridge.mp3）。有檔案就播檔案，沒有就用合成音。 */
+  const NAMES=['radio','fridge','tick','splash','bubble','gas','truck','beep','rain','drip','meow','ok','bad','fanfare'];
+  const files={}, playing=new Set();
+  NAMES.forEach(n=>{const a=new Audio();a.preload='auto';a.addEventListener('canplaythrough',()=>files[n]=a,{once:true});a.src='sfx/'+n+'.mp3';});
+  function playFile(n){const a=files[n];if(!a)return false;const c=a.cloneNode();c.volume=.9;playing.add(c);c.addEventListener('ended',()=>playing.delete(c));c.play().catch(()=>{});return true;}
   function stop(){
+    playing.forEach(a=>{try{a.pause()}catch(e){}}); playing.clear();
     timers.forEach(clearTimeout); timers=[];
     nodes.forEach(n=>{try{n.stop()}catch(e){}}); nodes=[];
     try{ speechSynthesis.cancel(); }catch(e){}
@@ -114,9 +120,10 @@ window.SFX = (()=>{
     get on(){return on},
     toggle(){ on=!on; try{localStorage.setItem('hbq-sfx',on?'on':'off')}catch(e){} if(!on) stop(); return on; },
     unlock(){ ctx(); },
-    play(name){ if(!on||!ctx()) return; stop(); if(name==='radio') radio(); else if(S[name]) S[name](); },
-    scene(id){ if(!on||!ctx()) return; stop(); SCENE[id]&&SCENE[id](); },
-    result(ok){ if(!on||!ctx()) return; ok?S.ok():S.bad(); },
+    play(name){ if(!on||!ctx()) return; stop(); if(playFile(name)) return; if(name==='radio') radio(); else if(S[name]) S[name](); },
+    scene(id){ if(!on||!ctx()) return; stop(); if(id==='end'&&playFile('fanfare')) return; SCENE[id]&&SCENE[id](); },
+    result(ok){ if(!on||!ctx()) return; if(playFile(ok?'ok':'bad')) return; ok?S.ok():S.bad(); },
+    files:()=>Object.keys(files),
     stop
   };
 })();
