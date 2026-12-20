@@ -49,6 +49,7 @@ window.SLIDES = {
   ],
   c5a: [
     { t:'最後的謎團：', s:'冷藏櫃的門為什麼開著？標籤為什麼掉光？', sfx:'rain', fx:'rain' },
+    { t:'上個月剛換的新冷藏櫃，\n沒有一點結霜。', s:'門邊的膠條也很緊密。', fx:'chill' },
     { t:'托盤外面全是水珠，\n不是冰霜。', s:'標籤是文具行賣的自黏標籤貼紙，\n已經濕答答，字跡也暈開看不清楚了。', img:'img/labels.webp', sfx:'drip', fx:'chill' },
     { t:'窗外，是基隆冬天的東北季風。', s:'濕濕冷冷。', img:'img/wrapped.webp', fx:'rain' }
   ],
