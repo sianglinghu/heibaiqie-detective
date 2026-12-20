@@ -233,9 +233,9 @@ body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 <div class="wrap" id="app"><h1>清晨四點五十分的信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
-<script src="art.js?v=122014141"></script>
-<script src="sfx.js?v=122014141"></script>
-<script src="slides.js?v=122014141"></script>
+<script src="art.js?v=12201422"></script>
+<script src="sfx.js?v=12201422"></script>
+<script src="slides.js?v=12201422"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -542,8 +542,11 @@ function setFx(kind){let el=document.querySelector('.fx');if(el&&el.dataset.k===
 const subj=c=>c&&c.sub?c.sub.map(r=>`<span class="subj role-${r}">${SUBNAME[r]}</span>`).join(' '):'';
 const linkBox=c=>c&&c.links?`<div class="links"><b>🔬 這一題和哪些科目有關？</b>${Object.entries(c.links).map(([r,t])=>`<div class="lk"><span class="subj" style="background:${RCOL[r]}">${SUBNAME[r]}</span> ${esc(t)}</div>`).join('')}</div>`:'';
 const IMG={p:'fridge',c1:'c1_float',c2:'tubes',c3:'jelly',c4:'uterus',c5a:'wrapped',end:'end_all'};
+const IMGV='12201422';
+// 預先載入所有投影片圖片，避免切頁時才下載
+if(/host/.test(location.search))setTimeout(()=>{try{Object.values(window.SLIDES||{}).flat().forEach(s=>{if(s.img)(new Image()).src=s.img+'?v='+IMGV;(s.items||[]).forEach(x=>{if(x.img)(new Image()).src=x.img+'?v='+IMGV;});});}catch(e){}},500);
 const PORTRAIT={forensic:'xiaolin',chem:'ade',phys:'ajie',weather:'yuqing'};
-const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp?v=12201411" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
+const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp?v=12201422" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
 /* ============================== 主持人畫面 ============================== */
@@ -555,12 +558,12 @@ function host(){
   let st=null,players={},votes={},pick=null,unv=null,vk=null,lastSfx=null,openPanel=null,seqTok=null,slide=0,slideCh=-1,lastKey=null,twTimer=null,typing=false;
   const CAT='<svg viewBox="0 0 64 64" width="46" height="46"><path d="M14 52 Q12 28 18 16 L24 26 Q32 22 40 26 L46 16 Q52 28 50 52 Z" fill="#2b1a12"/><circle cx="25" cy="36" r="3.5" fill="#f5d547"/><circle cx="39" cy="36" r="3.5" fill="#f5d547"/><path d="M30 43 L34 43 L32 46 Z" fill="#ff8a8a"/></svg>';
   function slideHTML(c,sl,i,n){
-    const vis=sl.img?`<div class="vis cut"><img src="${esc(sl.img)}" alt=""></div>`:(sl.art&&window.ART&&ART[sl.art]?`<div class="vis">${ART[sl.art]}</div>`:'');
+    const vis=sl.img?`<div class="vis cut"><img src="${esc(sl.img)}?v=${IMGV}" alt=""></div>`:(sl.art&&window.ART&&ART[sl.art]?`<div class="vis">${ART[sl.art]}</div>`:'');
     const lines=(sl.t||'').split('\n').filter(Boolean);
     let body=`<div class="stage"><div class="cam"><div class="bigt">${lines.map((l,k)=>`<div class="ln" style="--k:${k};margin-left:${k*1.1}em">${l.split(/　+/).filter(Boolean).map(w=>`<span class="pcard" style="--z:${-60*(lines.length-1-k)}px">${esc(w)}</span>`).join('')}</div>`).join('')}</div>${sl.s?`<div class="subt"><span class="pcard sub">${esc(sl.s)}</span></div>`:''}`;
     if(sl.kind==='four')body+=`<div class="four">${sl.items.map((x,k)=>`<div style="animation-delay:${1+k*.7}s"><b>${esc(x.n)}</b><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p></div>`).join('')}</div>`;
-    if(sl.kind==='chat')body+=`<div class="chat"><div class="chat-h">${esc(sl.group||'')}</div>${sl.items.map((x,k)=>`<div class="bub${x.me?' me':''}" style="animation-delay:${1.2+k*1.3}s"><i style="background:${x.c}">${x.img?`<img src="${esc(x.img)}" alt="">`:esc(x.w.slice(-1))}</i><div><small>${esc(x.w)}</small><p>${esc(x.m)}</p></div></div>`).join('')}</div>`;
-    if(sl.kind==='people')body+=`<div class="people${sl.items.some(x=>x.v)?' seq':''}">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava${x.img?' pic':''}" style="background:${x.c}">${x.img?`<img src="${esc(x.img)}" alt="">`:x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
+    if(sl.kind==='chat')body+=`<div class="chat"><div class="chat-h">${esc(sl.group||'')}</div>${sl.items.map((x,k)=>`<div class="bub${x.me?' me':''}" style="animation-delay:${1.2+k*1.3}s"><i style="background:${x.c}">${x.img?`<img src="${esc(x.img)}?v=${IMGV}" alt="">`:esc(x.w.slice(-1))}</i><div><small>${esc(x.w)}</small><p>${esc(x.m)}</p></div></div>`).join('')}</div>`;
+    if(sl.kind==='people')body+=`<div class="people${sl.items.some(x=>x.v)?' seq':''}">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava${x.img?' pic':''}" style="background:${x.c}">${x.img?`<img src="${esc(x.img)}?v=${IMGV}" alt="">`:x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
     body+='</div></div>';
     const last=i===n-1;
     return `<div class="deck"><div class="deck-top"><b>${esc(c.title)}</b><span class="mut">${i+1} / ${n}</span></div>
@@ -747,7 +750,7 @@ function player(room){
     }
     const R=ROLES[me.role];
     const roleCard=`<div class="card" style="border-top:8px solid var(--r-${me.role})">
-      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp?v=12201411" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
+      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp?v=12201422" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
       <span class="badge role-${me.role}">專長：${esc(R.sub)}</span><p>${esc(R.bg)}</p>
       <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
     const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下遇到相關的題目，會再提醒你對應的那一則。</p>${Q_CH.filter(i=>BG[me.role][CH[i].id]).map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
