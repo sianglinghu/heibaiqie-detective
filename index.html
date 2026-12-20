@@ -47,12 +47,13 @@ input{font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2p
 body{transition:background-color .5s}
 body[data-t]{--card:#fff;--ink:#2b1a12;--mut:#6e5847;--okbg:#cdeed6;--badbg:#f9d3cd}
 body[data-t=cream]{--bg:#fbf1e4;--card2:#f2e2cf;--line:#e0ccb4}
-body[data-t=forensic]{--bg:#ffe6cf;--card2:#ffd2a8;--line:#f0b989}
-body[data-t=chem]{--bg:#dcf2fa;--card2:#bfe5f3;--line:#97d0e6}
-body[data-t=phys]{--bg:#fcf3c8;--card2:#f5e48e;--line:#e3cf6a}
-body[data-t=weather]{--bg:#e3f3d3;--card2:#c8e6ab;--line:#a9d38a}
+body[data-t=forensic]{--bg:#ffc896;--card2:#ffe2c6;--line:#e8a066}
+body[data-t=chem]{--bg:#9fdcf0;--card2:#d6f0f9;--line:#6cc0de}
+body[data-t=phys]{--bg:#f6dc6a;--card2:#fbefb5;--line:#d9bd3c}
+body[data-t=weather]{--bg:#b5e08c;--card2:#def2c9;--line:#8cc764}
 body[data-t] .opt .bar{background:rgba(255,138,31,.35)}
 body[data-t] .clue{background:var(--card2)}
+.links{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}.lk{margin-top:8px}
 .subj{display:inline-block;margin:0 0 6px;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:700;color:#2b1a12}
 .chip{background:var(--card2);border-radius:10px;padding:8px 12px}
 #qr{background:#fff;padding:12px;border-radius:12px;display:inline-block}
@@ -68,6 +69,45 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .m .clue{margin:12px 0;border-top:0}
 .m>h2,.m>h3{padding-top:16px;border-top:1px solid var(--line);margin-top:8px}
 .m .opt{margin:8px 0}
+.host .wrap{max-width:none;padding:0}
+.hv,.deck{height:100vh;padding:18px 28px}
+.hv{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px}
+.hv-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:18px}.hv-top .subj{margin:0}
+.hv-main{display:grid;gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+.hv-main>div{min-height:0;overflow:auto}
+.hv-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hv-bar>button:last-child{font-size:20px;padding:14px 28px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools button{min-height:40px;padding:6px 12px;font-size:14px}
+.hq{font-size:clamp(26px,2.6vw,40px);margin:0 0 12px}
+.optg{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.hv .opt{font-size:clamp(16px,1.5vw,23px);padding:14px 16px}
+.ov{position:fixed;inset:0;background:rgba(30,18,10,.55);display:grid;place-items:center;z-index:9;padding:24px}
+.ov-box{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px 26px;width:min(900px,100%);max-height:86vh;overflow:auto}
+.deck{display:flex;flex-direction:column;gap:14px}
+.deck-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:16px}
+.deck-top .subj{margin:0}
+.slide{flex:1;display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr)}
+.slide.has-v{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:900px){.slide.has-v{grid-template-columns:minmax(0,1fr)}}
+.slide .vis img{width:100%;border-radius:14px;display:block}
+.bigt{font-size:clamp(32px,4.4vw,66px);font-weight:900;line-height:1.25;white-space:pre-line;min-height:1.3em}
+body{min-height:100vh}
+.subt{font-size:clamp(20px,2.3vw,34px);line-height:1.5;white-space:pre-line;margin-top:18px;opacity:0;transition:opacity .8s}
+.subt.show{opacity:1}
+.cursor::after{content:'▍';animation:blink 1s steps(1) infinite;color:var(--acc)}
+@keyframes blink{50%{opacity:0}}
+.four,.people{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:20px}
+.four>div,.people>div{background:var(--card);border-radius:18px;padding:20px;opacity:0;transform:translateY(16px);animation:pop .6s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.four b{font-size:46px;color:var(--acc);display:block;line-height:1}
+.four h3,.people h3{font-size:clamp(22px,2.2vw,32px);margin:.3em 0 .2em}
+.four p,.people p{margin:0;font-size:18px}
+.ava{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;color:#2b1a12}
+.people .q{margin-top:10px;font-size:19px;font-weight:700}
+.deck-nav{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.deck-nav .tools{display:flex;gap:8px;flex-wrap:wrap}
+.deck-nav .tools button{min-height:40px;padding:6px 12px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.four>div,.people>div{animation:none;opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.opt .bar{transition:none}}
 </style>
 </head>
@@ -77,6 +117,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 <script src="qrcode.js"></script>
 <script src="art.js"></script>
 <script src="sfx.js"></script>
+<script src="slides.js"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -100,15 +141,16 @@ const CH = [
 ③ 數一數，只剩十三盤，少了一盤。
 ④ 昨晚一直開小火顧著的滷鍋，火是關的，整鍋滷汁從上到下凝成了凍。
 
-凌晨出入過現場的有三個人：
+凌晨出入過現場的有三個人，還有一隻貓：
 ・阿凱（店裡學徒，值夜班顧滷鍋）：「我一直都在。4:30 我才把滷鍋的火關掉，去後面洗東西，回來就變這樣了。」
 ・林大哥（送貨的肉商）：「我 3:30 把貨放進冷藏櫃。今天送的全部是同一頭閹公豬的整副內臟。門我有關好。」
 ・美玉姐（隔壁湯麵攤）：「我 4:00 來熬湯，跟阿春借了一盤軟管，就這樣。」
+・花花（市場的野貓，阿凱常餵牠）：今天早上被看到蹲在冷藏櫃前面，舔地上的水。「喵。」
 
 阿春姨不想報警，三個都是熟人。她只想知道：到底發生了什麼事？少的那盤去哪了？
 各位偵探，請看看手機上自己的身分。` },
 
- { id:'c1', sub:'phys', title:'第一章｜證物清點：哪一盤不見了？',
+ { id:'c1', sub:['forensic','phys'], links:{forensic:'呼吸系統：氣管和肺是空氣流經的「呼吸道與肺」；橫膈膜（肝連）是幫忙呼吸的肌肉，空氣不會流過它。',phys:'浮力與密度：肺泡裡充滿空氣，讓整塊肺的平均密度小於水，所以會浮起來；實心器官則會沉。'}, title:'第一章｜證物清點：哪一盤不見了？',
    story:`阿春姨的訂單只寫分類、不寫品名（她的老習慣）：
 ・血液會流過的管道與幫浦 2 盤
 ・空氣會流過的器官 2 盤
@@ -134,7 +176,7 @@ const CH = [
    },
    after:'少的那盤是硬管。可是……美玉姐說她借走的是「軟管」。' },
 
- { id:'c2', sub:'forensic', title:'第二章｜隔壁的湯鍋',
+ { id:'c2', sub:['forensic','phys'], links:{forensic:'構造與功能：氣管靠一圈圈軟骨環維持管腔暢通；食道是肌肉管，平常塌扁，靠肌肉蠕動推送食物。',phys:'壓力：吸氣時氣管內壓力比外界低，管壁要有硬的支撐才不會被壓扁，就像吸管或水管的螺旋圈。'}, title:'第二章｜隔壁的湯鍋',
    story:`偵探們走到隔壁湯麵攤，美玉姐的大骨湯裡果然泡著一段管子。
 撈起來，旁邊再擺上阿春姨店裡還在的那盤軟管一起比。`,
    q:'美玉姐鍋裡那條是什麼？',
@@ -156,7 +198,7 @@ const CH = [
 
 少的那盤找到了。但新的問題來了：4:00 以前標籤就掉光了。阿凱說他「一直都在」，他沒發現嗎？` },
 
- { id:'c3', sub:'chem', title:'第三章｜結凍的滷汁',
+ { id:'c3', sub:['chem','phys'], links:{chem:'膠原蛋白長時間加熱水解成明膠；明膠溶液冷卻後分子連成網狀、把水鎖住，變成凝膠（就是滷汁結凍）。',phys:'比熱與熱傳：水的比熱大，大鍋湯熱容量大、相對表面積小，散熱很慢，要好幾個小時才會冷透。'}, title:'第三章｜結凍的滷汁',
    story:`回到阿春姨店裡，偵探們打開那鍋滷汁。
 這是一大鍋，大約 20 公升，昨晚放了豬皮和豬腳一起滷。5:00 打開時，整鍋從表面到鍋底都凝成了凍。
 
@@ -179,7 +221,7 @@ const CH = [
 
 所以凌晨 1:00 到 4:30，店裡根本沒人顧。那段時間來過的只有林大哥。` },
 
- { id:'c4', sub:'forensic', title:'第四章｜不可能的生腸',
+ { id:'c4', sub:['forensic'], links:{forensic:'生殖系統與性別：生腸是子宮，只有母豬才有，閹公豬不可能有。延伸：公豬去勢是為了避免「公豬騷味」，背後是化學物質雄烯酮和糞臭素。'}, title:'第四章｜不可能的生腸',
    story:`偵探們回頭檢查 13 盤證物。
 其中「生小豬用的」那一盤——生腸——讓大家停了下來。
 
@@ -202,7 +244,7 @@ const CH = [
 一盤黑白切，本來就常常來自不只一頭豬。
 林大哥 3:30 確實來過，而且他會為了面子說小謊。那他說「門我有關好」，可信嗎？` },
 
- { id:'c5a', sub:'weather', title:'第五章（上）｜標籤是誰撕的？',
+ { id:'c5a', sub:['weather','phys'], links:{weather:'濕度與露點：氣溫 15 度、相對濕度 80% 時露點約 11.6 度，低於露點的表面就會凝結出水珠，濕冷的基隆特別明顯。',phys:'相變：水蒸氣碰到冷表面放出熱量、凝結成液態水，跟冰飲料杯外面「冒汗」是同一件事。'}, title:'第五章（上）｜標籤是誰撕的？',
    story:`最後的謎團：冷藏櫃的門為什麼開著？標籤為什麼掉光？
 
 偵探們蹲下來看：托盤外面全是水珠，不是冰霜。標籤是用紙膠帶貼的。
@@ -223,7 +265,7 @@ const CH = [
    after:`沒有人撕標籤，是基隆的空氣把它們「泡」掉的。
 而要凝結出那麼多水、讓每一張標籤都掉下來，冷藏櫃的門一定已經開了好一段時間。` },
 
- { id:'c5b', title:'第五章（下）｜是誰讓門開著？',
+ { id:'c5b', links:{logic:'科學推理本身：把每個證據發生的時間，和每個人在場的時間對齊，用矛盾一一排除假設。這就是探究與實作裡的「論證」。'}, title:'第五章（下）｜是誰讓門開著？',
    story:`最後一題，沒有新的線索了。
 請把前面所有的結論拼起來：
 
@@ -340,9 +382,12 @@ function recap(ch){
   if(!prev.length)return '';
   return `<details class="card"><summary>📚 前情回顧（前 ${prev.length} 段）</summary>${prev.map(c=>`<h3 style="margin-top:14px">${esc(c.title)}</h3><div class="story">${esc(c.story)}</div>${c.after?`<div class="clue story">${esc(c.after)}</div>`:''}`).join('')}</details>`;
 }
-const SUBNAME={forensic:'生物',chem:'化學',phys:'物理',weather:'地球科學'};
-function theme(st){const c=st&&CH[st.ch];document.body.dataset.t=(st&&st.phase!=='lobby'&&st.phase!=='end'&&c&&c.sub)?c.sub:'cream'}
-const subj=c=>c&&c.sub?`<div class="subj role-${c.sub}">本題相關科目：${SUBNAME[c.sub]}</div>`:'';
+const SUBNAME={forensic:'生物',chem:'化學',phys:'物理',weather:'地球科學',logic:'科學推理'};
+const TINT={forensic:'#ffc896',chem:'#9fdcf0',phys:'#f6dc6a',weather:'#b5e08c',cream:'#fbf1e4'};
+function theme(st){const c=st&&CH[st.ch];const sb=(st&&st.phase!=='lobby'&&st.phase!=='end'&&c&&c.sub)?c.sub:['cream'];
+  document.body.dataset.t=sb[0];document.body.style.background=sb.length>1?`linear-gradient(115deg,${TINT[sb[0]]} 0%,${TINT[sb[0]]} 35%,${TINT[sb[1]]} 65%,${TINT[sb[1]]} 100%) fixed`:TINT[sb[0]]}
+const subj=c=>c&&c.sub?c.sub.map(r=>`<span class="subj role-${r}">${SUBNAME[r]}</span>`).join(' '):'';
+const linkBox=c=>c&&c.links?`<div class="links"><b>🔬 這一題和哪些科目有關？</b>${Object.entries(c.links).map(([r,t])=>`<div class="lk"><span class="subj ${r==='logic'?'':'role-'+r}" style="${r==='logic'?'background:#ddd':''}">${SUBNAME[r]}</span> ${esc(t)}</div>`).join('')}</div>`:'';
 const art=id=>(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
@@ -352,7 +397,35 @@ function host(){
   if(!room||params.has('new')){room=String(Math.floor(1000+Math.random()*9000));ls.set('hbq-host-room',room)}
   const base=`rooms/${room}`;
   const joinURL=location.origin+location.pathname+'?room='+room;
-  let st=null,players={},votes={},pick=null,unv=null,vk=null,lastSfx=null;
+  let st=null,players={},votes={},pick=null,unv=null,vk=null,lastSfx=null,openPanel=null,slide=0,slideCh=-1,lastKey=null,twTimer=null,typing=false;
+  const CAT='<svg viewBox="0 0 64 64" width="46" height="46"><path d="M14 52 Q12 28 18 16 L24 26 Q32 22 40 26 L46 16 Q52 28 50 52 Z" fill="#2b1a12"/><circle cx="25" cy="36" r="3.5" fill="#f5d547"/><circle cx="39" cy="36" r="3.5" fill="#f5d547"/><path d="M30 43 L34 43 L32 46 Z" fill="#ff8a8a"/></svg>';
+  function slideHTML(c,sl,i,n){
+    const vis=sl.img?`<div class="vis"><img src="${esc(sl.img)}" alt=""></div>`:(sl.art&&window.ART&&ART[sl.art]?`<div class="vis">${ART[sl.art]}</div>`:'');
+    let body=`<div><div class="bigt tw" data-text="${esc(sl.t||'')}"></div>${sl.s?`<div class="subt">${esc(sl.s)}</div>`:''}`;
+    if(sl.kind==='four')body+=`<div class="four">${sl.items.map((x,k)=>`<div style="animation-delay:${1+k*.7}s"><b>${esc(x.n)}</b><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p></div>`).join('')}</div>`;
+    if(sl.kind==='people')body+=`<div class="people">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava" style="background:${x.c}">${x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
+    body+='</div>';
+    const last=i===n-1;
+    return `<div class="deck"><div class="deck-top">${subj(c)}<b>${esc(c.title)}</b><span class="mut">${i+1} / ${n}</span></div>
+      <div class="slide ${vis?'has-v':''}">${vis}${body}</div>
+      <div class="deck-nav"><div class="tools"><button class="ghost" id="sprev">◀ 上一張</button><button class="ghost" id="sfx">${window.SFX&&SFX.on?'🔊 音效開':'🔇 音效關'}</button><button class="ghost" id="replay">▶ 重播音效</button><button class="ghost" id="reset">重新開始</button></div>
+      <button id="snext" style="font-size:20px;padding:14px 28px">${last?(c.opts?'開始討論與投票 ▶':'開始調查 ▶'):'下一張 ▶'}</button></div></div>`;
+  }
+  function typeIt(){
+    clearInterval(twTimer);typing=false;
+    const el=document.querySelector('.tw');if(!el)return;
+    const txt=el.dataset.text||'',sub=document.querySelector('.subt');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!txt){el.textContent=txt;sub&&sub.classList.add('show');return}
+    let k=0;typing=true;el.classList.add('cursor');
+    twTimer=setInterval(()=>{k++;el.textContent=[...txt].slice(0,k).join('');if(k>=[...txt].length){clearInterval(twTimer);typing=false;el.classList.remove('cursor');sub&&sub.classList.add('show')}},85);
+  }
+  function finishType(){clearInterval(twTimer);typing=false;const el=document.querySelector('.tw');if(el){el.textContent=el.dataset.text;el.classList.remove('cursor')}const sub=document.querySelector('.subt');sub&&sub.classList.add('show')}
+  function slideSfx(){const sl=(SLIDES[CH[st.ch].id]||[])[slide];if(sl&&sl.sfx&&window.SFX)SFX.play(sl.sfx)}
+  function nextSlide(){if(typing){finishType();return}const n=(SLIDES[CH[st.ch].id]||[]).length;if(slide<n-1){slide++;lastKey=null;render();slideSfx()}else goNext()}
+  function goNext(){const c=CH[st.ch];if(c.opts)setState({phase:'vote'});else setState({ch:st.ch+1,phase:'story',round:0})}
+  function prevSlide(){if(slide>0){slide--;lastKey=null;render();slideSfx()}else if(st.ch>0)setState({ch:st.ch-1,phase:'story',round:0,result:null});else setState({phase:'lobby'})}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openPanel){openPanel=null;render();return}if(!st||st.phase!=='story'||!SLIDES[CH[st.ch].id])return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();nextSlide()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prevSlide()}});
+  document.body.classList.add('host');
   document.addEventListener('pointerdown',()=>window.SFX&&SFX.unlock(),{capture:true});
 
   S.get(base+'/state').then(v=>{if(!v)S.set(base+'/state',{ch:0,phase:'lobby',round:0})});
@@ -368,7 +441,7 @@ function host(){
     const sk=st.phase+'|'+st.ch+'|'+(st.result?st.result.opt:'')+'|'+(st.round||0);
     if(window.SFX&&sk!==lastSfx){
       if(lastSfx!==null){
-        if(st.phase==='story')SFX.scene(CH[st.ch].id);
+        if(st.phase==='story'){if(!SLIDES[CH[st.ch].id])SFX.scene(CH[st.ch].id)}
         else if(st.phase==='result'&&st.result)SFX.result(!!CH[st.ch].opts[st.result.opt].ok);
         else if(st.phase==='end')SFX.scene('end');
         else if(st.phase==='lobby')SFX.stop();
@@ -380,51 +453,70 @@ function host(){
     const c=CH[st.ch];
     const lobby=st.phase==='lobby';
     const missing=ROLE_KEYS.filter(r=>!Object.values(players).some(p=>p.role===r));
-    const side=`<div class="card">${lobby?`<div id="qr"></div><p class="mut small" style="margin:8px 0 0">手機掃碼加入</p>`:`<p class="mut small" style="margin:0">遊戲進行中，不開放中途加入</p>`}
-      <p><b>${n}</b> 位偵探已加入</p>
-      <div class="grid" style="grid-template-columns:1fr 1fr">${byRole.map(([r,k])=>`<div class="chip">${roleBadge(r)} ${k} 人</div>`).join('')}</div>
-      <details class="small"><summary>偵探名單</summary>${Object.values(players).map(p=>`<div>${esc(p.name)}・${esc(ROLES[p.role]?.name||'')}</div>`).join('')||'還沒有人'}</details>
-      </div>
-      <div class="card small mut">主持人工具：<div class="row" style="margin-top:8px">
-       <button class="ghost" id="back">上一步</button><button class="ghost" id="reset">重新開始</button></div>
-       <div class="row" style="margin-top:8px"><button class="ghost" id="sfx">${window.SFX&&SFX.on?'🔊 音效：開':'🔇 音效：關'}</button><button class="ghost" id="replay">▶ 重播本段音效</button></div>
-       <p>模式：${S.mode==='firebase'?'Firebase 即時同步':'本機測試（只能同一台電腦的分頁互通）'}</p></div>`;
+    const tools=`<div class="tools"><button class="ghost" id="back">◀ 上一步</button><button class="ghost" id="sfx">${window.SFX&&SFX.on?'🔊 音效開':'🔇 音效關'}</button><button class="ghost" id="replay">▶ 重播音效</button><button class="ghost" id="reset">重新開始</button>${S.mode==='firebase'?'':'<span class="mut small">本機測試模式</span>'}</div>`;
+    const roster=byRole.map(([r,k])=>`<span class="badge role-${r}">${esc(ROLES[r].name.split('・')[1])}・${esc(ROLES[r].sub)} ${k}</span>`).join(' ');
+    const names=`<div class="grid">${Object.values(players).map(p=>`<div class="chip">${esc(p.name)}<br><span class="small mut">${esc(ROLES[p.role]?.name||'')}</span></div>`).join('')||'還沒有人'}</div>`;
     let main='';
+    if(st.phase==='story'&&SLIDES[c.id]){
+      if(slideCh!==st.ch){slideCh=st.ch;slide=0;setTimeout(slideSfx,50)}
+      const sl=SLIDES[c.id],key='s|'+st.ch+'|'+slide+'|'+(window.SFX&&SFX.on);
+      if(key===lastKey)return;lastKey=key;
+      app.innerHTML=slideHTML(c,sl[slide],slide,sl.length);
+      typeIt();
+      const on=(id,f)=>{const e=document.getElementById(id);e&&e.addEventListener('click',f)};
+      on('snext',nextSlide);on('sprev',prevSlide);
+      on('sfx',()=>{SFX.toggle();lastKey=null;render()});on('replay',slideSfx);
+      on('reset',()=>{const b=document.getElementById('reset');if(b.dataset.sure){S.set(base,{state:{ch:0,phase:'lobby',round:0}})}else{b.dataset.sure=1;b.textContent='再按一次確定清空'}});
+      return;
+    }
+    lastKey=null;if(st.phase!=='story')slideCh=-1;
+    const panels={names:['👥 偵探名單',names]};
     if(st.phase==='lobby'){
-      main=`<h1>凌晨五點的信義市場</h1><h2 class="mut">黑白切偵探社・即時解謎</h2>
-      <div class="card story">請大家用手機掃右邊的 QR code，輸入暱稱。
+      main=`<div class="hv"><div class="hv-main" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center">
+        <div><h1 style="font-size:clamp(40px,5vw,76px)">凌晨五點的信義市場</h1><h2 class="mut">黑白切偵探社・即時解謎</h2>
+        <p class="story" style="font-size:clamp(18px,1.8vw,26px)">用手機掃右邊的 QR code，輸入暱稱。
 系統會隨機分給你四種偵探身分之一，每種身分手上的線索都不一樣。
-每一章大家先在台下討論、交換線索，再用手機投票。</div>
-      <button id="start" ${n?'':'disabled'}>人到齊了，開始故事</button>`;
+每一章大家先在台下討論、交換線索，再用手機投票。</p>
+        <button id="start" style="font-size:22px;padding:16px 32px" ${n?'':'disabled'}>人到齊了，開始故事 ▶</button></div>
+        <div class="card" style="text-align:center"><div id="qr"></div><p style="font-size:20px;margin:10px 0 4px">手機掃碼加入</p><p style="font-size:28px;margin:0"><b>${n}</b> 位偵探已加入</p><div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${roster}</div></div>
+      </div><div class="hv-bar">${tools}<button class="ghost" data-panel="names">👥 偵探名單</button></div></div>`;
     } else if(st.phase==='story'){
-      main=`${subj(c)}<h2>${esc(c.title)}</h2>${art(c.id)}<div class="card story">${esc(c.story)}</div>${recap(st.ch)}
-      <button id="go">${c.opts?'開始討論與投票':'結束'}</button>`;
+      main=`<div class="hv"><div class="hv-top">${subj(c)}<b>${esc(c.title)}</b></div><div class="hv-main"><div class="story" style="font-size:22px;overflow:auto">${esc(c.story)}</div><div>${art(c.id)}</div></div><div class="hv-bar">${tools}<button id="go">${c.opts?'開始討論與投票 ▶':'下一段 ▶'}</button></div></div>`;
     } else if(st.phase==='vote'||st.phase==='result'){
       const cnt=tally(votes,c.opts.length),tot=cnt.reduce((a,b)=>a+b,0),max=Math.max(...cnt);
       const res=st.phase==='result'?st.result:null;
-      main=`${subj(c)}<h2>${esc(c.title)}</h2><details class="card" open><summary>📖 本章故事</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}
-      ${missing.length?`<div class="card"><h3>🗂️ 沒有人拿到的角色提示</h3><p class="small mut">這場沒有人分到以下角色，他們的提示公開給大家參考。</p>${missing.map(r=>{const b=BG[r][c.id],k=c.clues?.[r];return (b||k)?`<div style="margin-top:10px">${roleBadge(r)}${b?`<div class="clue" style="border-color:var(--r-${r})"><b>📘 背景提示</b><br>${esc(b)}</div>`:''}${k?`<div class="clue"><b>🔍 現場線索</b><br>${esc(k)}</div>`:''}</div>`:''}).join('')||'<p class="small mut">這一題他們沒有提示。</p>'}</div>`:''}
-      <h2>${esc(c.q)}</h2>${st.round?`<p class="mut">第 ${st.round+1} 次投票</p>`:''}
-      <div class="grid">${c.opts.map((o,i)=>{
+      panels.story=['📖 本章故事',`${art(c.id)}<div class="story" style="font-size:20px">${esc(c.story)}</div>`];
+      if(st.ch>0)panels.recap=['📚 前情回顧',CH.slice(0,st.ch).map(x=>`<h3 style="margin-top:16px">${esc(x.title)}</h3><div class="story">${esc(x.story)}</div>${x.after?`<div class="clue story">${esc(x.after)}</div>`:''}`).join('')];
+      if(missing.length)panels.missing=['🗂️ 沒有人拿到的角色提示',`<p class="mut">這場沒有人分到以下角色，他們的提示公開給大家參考。</p>`+(missing.map(r=>{const b=BG[r][c.id],k=c.clues?.[r];return (b||k)?`<div style="margin-top:14px">${roleBadge(r)}${b?`<div class="clue" style="border-color:var(--r-${r})"><b>📘 背景提示</b><br>${esc(b)}</div>`:''}${k?`<div class="clue"><b>🔍 現場線索</b><br>${esc(k)}</div>`:''}</div>`:''}).join('')||'<p class="mut">這一題他們沒有提示。</p>')];
+      let left=`<h2 class="hq">${esc(c.q)}</h2>${st.round?`<p class="mut" style="margin:0 0 8px">第 ${st.round+1} 次投票</p>`:''}
+      <div class="optg">${c.opts.map((o,i)=>{
         let cls='opt';if(res){if(i===res.opt)cls+=o.ok?' ok':' bad'}else if(i===pick)cls+=' picked';
         return `<button class="${cls}" data-o="${i}" ${res?'disabled':''}><div class="bar" style="width:${tot?cnt[i]/tot*100:0}%"></div><span>${'ABCDEF'[i]}．${esc(o.t)}</span><span class="cnt">${cnt[i]}</span></button>`}).join('')}</div>
-      <p class="mut">已投票 ${tot} / ${n}${!res?'。也可以點選項，由主持人直接決定。':''}</p>`;
-      if(!res){main+=`<button id="reveal" ${tot||pick!=null?'':'disabled'}>${pick!=null?'用「'+'ABCDEF'[pick]+'」揭曉':'用最多票的選項揭曉'}</button>`;
-        if(pick==null&&cnt.filter(x=>x===max&&max>0).length>1)main+=`<p class="mut">平手了，請點一個選項決定。</p>`;}
+      <p class="mut" style="margin:10px 0 0">已投票 ${tot} / ${n}${!res?'。也可以點選項，由主持人直接決定。':''}${!res&&pick==null&&cnt.filter(x=>x===max&&max>0).length>1?'　<b>平手了，請點一個選項決定。</b>':''}</p>`;
+      let right='',action='';
+      if(!res){right=art(c.id);action=`<button id="reveal" ${tot||pick!=null?'':'disabled'}>${pick!=null?'用「'+'ABCDEF'[pick]+'」揭曉':'用最多票的選項揭曉'} ▶</button>`}
       else{const o=c.opts[res.opt];
-        main+=`<div class="fb ${o.ok?'ok':'bad'}">${esc(o.fb)}</div>`;
-        if(o.ok){main+=c.after?`<div class="card story">${esc(c.after)}</div>`:'';main+=`<button id="next">${st.ch+1<CH.length-1?'下一章':'看真相'}</button>`}
-        else main+=`<button id="again">再討論一次，重新投票</button>`;}
+        right=`<div class="fb ${o.ok?'ok':'bad'}" style="font-size:clamp(18px,1.7vw,26px)">${esc(o.fb)}</div>`+(o.ok?linkBox(c):'')+(o.ok&&c.after?`<div class="story" style="font-size:clamp(16px,1.4vw,21px)">${esc(c.after)}</div>`:'');
+        action=o.ok?`<button id="next">${st.ch+1<CH.length-1?'下一章 ▶':'看真相 ▶'}</button>`:`<button id="again">再討論一次，重新投票</button>`;}
+      const pbtn=Object.entries(panels).map(([k,[t]])=>`<button class="ghost" data-panel="${k}">${t}${k==='missing'?`（${missing.length}）`:''}</button>`).join('');
+      main=`<div class="hv"><div class="hv-top">${subj(c)}<b>${esc(c.title)}</b><span style="flex:1"></span>${roster}</div>
+        <div class="hv-main"><div>${left}</div><div>${right}</div></div>
+        <div class="hv-bar">${tools}<div class="tools">${pbtn}</div>${action}</div></div>`;
     } else if(st.phase==='end'){
-      main=`<h1>${esc(CH.at(-1).title)}</h1>${art('end')}<div class="card story" style="font-size:19px">${esc(CH.at(-1).story)}</div><h2>🎉 黑白切偵探社，破案！</h2>`;
+      main=`<div class="hv"><div class="hv-top"><b>${esc(CH.at(-1).title)}</b></div><div class="hv-main" style="align-items:center"><div>${art('end')}<h2 style="margin-top:18px">🎉 黑白切偵探社，破案！</h2></div><div class="story" style="font-size:clamp(15px,1.35vw,20px)">${esc(CH.at(-1).story)}</div></div><div class="hv-bar">${tools}</div></div>`;
     }
-    app.innerHTML=`<div class="hostcols"><div>${main}</div><div>${side}</div></div>`;
+    if(openPanel&&panels[openPanel])main+=`<div class="ov" id="ov"><div class="ov-box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${panels[openPanel][0]}</h2><button class="ghost" id="ovx">✕ 關閉</button></div>${panels[openPanel][1]}</div></div>`;
+    else openPanel=null;
+    app.innerHTML=main;
     const q=document.getElementById('qr');
     if(q&&window.qrcode){const g=qrcode(0,'M');g.addData(joinURL);g.make();q.innerHTML=g.createSvgTag({cellSize:5,margin:0,scalable:true});q.firstChild.style.width='200px';q.firstChild.style.height='200px'}
     bind();
   }
   function bind(){
     const on=(id,f)=>{const e=document.getElementById(id);e&&e.addEventListener('click',f)};
+    document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{openPanel=b.dataset.panel;render()}));
+    on('ovx',()=>{openPanel=null;render()});
+    const ov=document.getElementById('ov');ov&&ov.addEventListener('click',e=>{if(e.target===ov){openPanel=null;render()}});
     on('start',()=>setState({phase:'story',ch:0,round:0,result:null}));
     on('go',()=>{const c=CH[st.ch];if(c.opts)setState({phase:'vote'});else setState({ch:st.ch+1,phase:'story',round:0})});
     document.querySelectorAll('.opt[data-o]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.o;pick=pick===i?null:i;render()}));
@@ -492,22 +584,23 @@ function player(room){
     const mine=c.clues?.[me.role];
     const past=myClues(st.ch-1);
     let html=`<div class="row" style="justify-content:space-between">${roleBadge(me.role)}<span class="mut small">${esc(me.name)}</span></div>
-      <div style="margin-top:14px">${subj(c)}</div><h2 style="margin-top:0">${esc(c.title)}</h2>
-      <details class="card" ${st.phase==='story'?'open':''}><summary>📖 本章故事${st.phase==='story'?'':'（點開再看一次）'}</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}`;
-    if(c.opts&&st.phase!=='story'){
-      const bg=BG[me.role][c.id];
-      if(bg)html+=`<div class="clue" style="border-color:var(--r-${me.role})"><b>📘 背景提示（${esc(R.sub)}）</b><br>${esc(bg)}</div>`;
-      html+=mine?`<div class="clue"><b>🔍 你的現場線索</b><br>${esc(mine)}</div>`:`<div class="clue">這一題沒有新的現場線索，把大家前面的發現拼起來。</div>`;
-    }
+      <div style="margin-top:14px">${c.sub?'<span class="small mut">相關科目 </span>':''}${subj(c)}</div><h2 style="margin-top:0">${esc(c.title)}</h2>`;
+    const storyBlock=`<details class="card" ${st.phase==='story'?'open':''}><summary>📖 本章故事${st.phase==='story'?'':'（點開再看一次）'}</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}`;
     if(c.opts&&(st.phase==='vote'||st.phase==='result')){
       const res=st.phase==='result'?st.result:null;
       html+=`<h3>${esc(c.q)}</h3>`+c.opts.map((o,i)=>{let cls='opt';if(res){if(i===res.opt)cls+=o.ok?' ok':' bad'}else if(i===myVote)cls+=' mine';
-        return `<button class="${cls}" data-v="${i}" ${res?'disabled':''} style="margin:8px 0"><span>${'ABCDEF'[i]}．${esc(o.t)}${i===myVote?'　✔ 我的票':''}</span></button>`}).join('');
+        return `<button class="${cls}" data-v="${i}" ${res?'disabled':''}><span>${'ABCDEF'[i]}．${esc(o.t)}${i===myVote?'　✔ 我的票':''}</span></button>`}).join('');
       if(res){const o=c.opts[res.opt];html+=`<div class="fb ${o.ok?'ok':'bad'}">${esc(o.fb)}</div>`;
+        if(o.ok)html+=linkBox(c);
         if(o.ok&&c.after)html+=`<div class="card story">${esc(c.after)}</div>`;
         html+=`<p class="mut">${o.ok?'等主持人進入下一章……':'等主持人開放重新投票……'}</p>`}
       else html+=`<p class="mut small">先跟大家討論再投，投完還可以改。</p>`;
-    } else if(st.phase==='story'){html+=`<p class="mut">先聽主持人說故事……</p>`}
+      const bg=BG[me.role][c.id];
+      html+=`<div class="card">`;
+      if(bg)html+=`<div class="clue" style="border-color:var(--r-${me.role})"><b>📘 背景提示（${esc(R.sub)}）</b><br>${esc(bg)}</div>`;
+      html+=mine?`<div class="clue"><b>🔍 你的現場線索</b><br>${esc(mine)}</div>`:`<div class="clue">這一題沒有新的現場線索，把大家前面的發現拼起來。</div>`;
+      html+=`</div>`+storyBlock;
+    } else {html+=storyBlock+`<p class="mut">先聽主持人說故事……</p>`}
     if(past.length)html+=`<details class="card"><summary>我的現場線索筆記（${past.length}）</summary>${past.map(x=>`<div class="clue"><b>${esc(CH[x.i].title)}</b><br>${esc(x.t)}</div>`).join('')}</details>`;
     html+=`<details class="card small"><summary>我的身分與背景知識</summary><p>${esc(R.name)}：${esc(R.bg)}</p>${bgPack}</details>`;
     app.innerHTML=`<div class="m">${html}</div>`;

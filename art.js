@@ -1,5 +1,5 @@
 /* 每章情境插圖（內嵌 SVG） */
-const ART = (()=>{
+window.ART = (()=>{
 const W=(inner,bg='#3d2619')=>`<svg viewBox="0 0 600 300" role="img" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:14px;background:${bg}">${inner}</svg>`;
 const T=(x,y,s,t,c='#fff7ef',w=700,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w}" text-anchor="${a}" font-family="Noto Sans TC,sans-serif">${t}</text>`;
 const tray=(x,y,c,lab)=>`<rect x="${x}" y="${y}" width="70" height="26" rx="5" fill="#d9d4cc"/><ellipse cx="${x+35}" cy="${y+10}" rx="26" ry="9" fill="${c}"/>${lab?`<rect x="${x+20}" y="${y+18}" width="30" height="7" fill="#fff"/>`:''}`;

@@ -1,5 +1,5 @@
 /* 場景音效：全部用 Web Audio 即時合成，不需要音檔。只在主持人畫面播放。 */
-const SFX = (()=>{
+window.SFX = (()=>{
   let ac=null, master=null, on=true, timers=[], nodes=[];
   try{ on = localStorage.getItem('hbq-sfx')!=='off'; }catch(e){}
   function ctx(){
@@ -67,6 +67,13 @@ const SFX = (()=>{
       for(let i=0;i<sec*6;i++) noise({type:'highpass',freq:5000,len:.02,vol:.08,at:at+Math.random()*sec,atk:.001,rel:.015});
     },
     drip(n=6,at=0){ for(let i=0;i<n;i++){ const f=900+Math.random()*500; tone({freq:f,to:f*1.6,len:.12,vol:.2,at:at+i*.55+Math.random()*.2}); } },
+    meow(at=0){ // 貓叫：鋸齒波經過共振濾波，音高上揚再下滑
+      const t=ac.currentTime+at,o=ac.createOscillator();o.type='sawtooth';
+      o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(780,t+.25);o.frequency.linearRampToValueAtTime(460,t+.75);
+      const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(1800,t+.3);f.frequency.linearRampToValueAtTime(800,t+.75);
+      const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.08);g.gain.setValueAtTime(.5,t+.5);g.gain.linearRampToValueAtTime(0,t+.8);
+      o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.85);nodes.push(o);
+    },
     chime(at=0){ tone({freq:784,len:.6,vol:.2,at}); tone({freq:1047,len:.9,vol:.2,at:at+.35}); },
     ok(){ [523,659,784,1047].forEach((f,i)=>tone({type:'triangle',freq:f,len:.35,vol:.22,at:i*.11})); },
     bad(){ tone({type:'sawtooth',freq:180,to:110,len:.5,vol:.18}); tone({type:'sawtooth',freq:175,to:105,len:.5,vol:.18,at:.05}); },
@@ -107,6 +114,7 @@ const SFX = (()=>{
     get on(){return on},
     toggle(){ on=!on; try{localStorage.setItem('hbq-sfx',on?'on':'off')}catch(e){} if(!on) stop(); return on; },
     unlock(){ ctx(); },
+    play(name){ if(!on||!ctx()) return; stop(); if(name==='radio') radio(); else if(S[name]) S[name](); },
     scene(id){ if(!on||!ctx()) return; stop(); SCENE[id]&&SCENE[id](); },
     result(ok){ if(!on||!ctx()) return; ok?S.ok():S.bad(); },
     stop
