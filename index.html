@@ -191,6 +191,15 @@ body.host .subt .pcard{text-shadow:-1px 0 rgba(255,69,69,.45),1px 0 rgba(0,255,2
 .four>div,.people.seq>div.on,.people>div{transform-origin:center bottom}
 @keyframes pop{0%{opacity:0;transform:translate3d(0,-60px,-500px) rotateX(40deg);filter:blur(10px)}70%{filter:blur(0)}100%{opacity:1;transform:none}}
 .slide{perspective:1300px}
+/* 群組對話 */
+.chat{margin-top:18px;max-width:760px;background:rgba(10,26,44,.55);border:1px solid rgba(170,210,240,.18);border-radius:22px;padding:14px 18px 18px;backdrop-filter:blur(10px)}
+.chat-h{font-weight:700;color:#cfe3f2;font-size:18px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(170,210,240,.18);text-align:center}
+.bub{display:flex;gap:10px;align-items:flex-start;margin-top:12px;opacity:0;transform:translate3d(0,24px,-200px) rotateX(30deg);animation:bubin .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+.bub i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:19px}
+.bub small{display:block;color:#9fb6c9;font-size:14px;margin-bottom:3px}
+.bub p{margin:0;background:#f4f1ea;color:#16283a;padding:9px 14px;border-radius:4px 16px 16px 16px;font-size:clamp(17px,1.7vw,24px);line-height:1.45;font-weight:700}
+.bub.me{flex-direction:row-reverse;text-align:right}.bub.me p{background:#8fe3a8;border-radius:16px 4px 16px 16px}
+@keyframes bubin{to{opacity:1;transform:none}}
 /* 底片顆粒、刮痕、色差邊、光暈 */
 body.host::before{content:'';position:fixed;inset:-50%;pointer-events:none;z-index:8;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
@@ -208,27 +217,31 @@ body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 <div class="wrap" id="app"><h1>清晨四點五十分的信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
-<script src="art.js?v=12201241"></script>
-<script src="sfx.js?v=12201241"></script>
-<script src="slides.js?v=12201241"></script>
+<script src="art.js?v=12201247"></script>
+<script src="sfx.js?v=12201247"></script>
+<script src="slides.js?v=12201247"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
 const ROLES = {
-  forensic:{name:'法醫解剖師・小林',sub:'生物',bg:'前獸醫系助教，拆過上百副豬內臟，看一眼就知道是哪個器官、屬於哪個系統。你的專長是構造與器官系統。'},
-  chem:{name:'鑑識化學家・阿德',sub:'化學',bg:'食品檢驗所化驗員，什麼東西煮久了會變什麼、什麼遇水會壞掉，你最清楚。你的專長是加熱、蛋白質和材料。'},
-  phys:{name:'物理鑑識員・阿杰',sub:'物理',bg:'消防局火災鑑識出身，專看溫度、密度、壓力留下的痕跡。你的專長是浮力、熱的傳遞和儀器紀錄。'},
-  weather:{name:'氣象觀測員・雨晴',sub:'地球科學',bg:'基隆氣象站觀測員，基隆的雨和濕氣你記錄了一輩子。你的專長是氣溫、濕度和露點。'}
+  forensic:{name:'法醫解剖師・小林',sub:'生物',bg:'前獸醫系助教，拆過上百副豬內臟，看一眼就知道是哪個器官、屬於哪個系統。你的專長是構造與器官系統。週末和三個老朋友組了早餐群組「黑白切偵探社」。'},
+  chem:{name:'鑑識化學家・阿德',sub:'化學',bg:'食品檢驗所化驗員，什麼東西煮久了會變什麼、什麼遇水會壞掉，你最清楚。你的專長是加熱、蛋白質和材料。週末和三個老朋友組了早餐群組「黑白切偵探社」。'},
+  phys:{name:'物理鑑識員・阿杰',sub:'物理',bg:'消防局火災鑑識出身，專看溫度、密度、壓力留下的痕跡。你的專長是浮力、熱的傳遞和儀器紀錄。週末和三個老朋友組了早餐群組「黑白切偵探社」。'},
+  weather:{name:'氣象觀測員・雨晴',sub:'地球科學',bg:'基隆氣象站觀測員，基隆的雨和濕氣你記錄了一輩子。你的專長是氣溫、濕度和露點。這個月輪你挑早餐，你跟信義市場的阿春姨是老相識。'}
 };
 const ROLE_KEYS = Object.keys(ROLES);
 
 const CH = [
  { id:'p', title:'序章｜案發現場',
-   story:`12 月 22 日清晨 4:50，基隆信義市場「阿春黑白切」（虛構店名）。
+   story:`12 月 22 日清晨 4:50，基隆下了一整夜的雨。
 
-今天中午，阿春姨要送一盤「十四味全套」到基隆女中——就是各位等一下桌上那盤。
+小林、阿德、阿杰和雨晴是四個愛逛市場的老朋友，每個月輪一個人挑地方吃早餐。四個人連吃頓飯都能為了「豬皮為什麼會變成凍」討論半天，乾脆把群組取名叫「黑白切偵探社」。
 
-她一打開冷藏櫃就愣住了：
+這個月輪到雨晴。她跟信義市場「阿春黑白切」（虛構店名）的阿春姨是老相識，阿春姨今天中午要送一盤「十四味全套」到基隆女中——就是各位等一下桌上那盤——雨晴約大家五點來看她備料，順便吃早餐。
+
+4:55，四人走到攤前，沒聞到滷汁香，先迎上來的是野貓花花，低頭舔著冷藏櫃前的水。阿春姨捏著訂單：「你們來得正好！我剛才來開攤，冷藏櫃的門開了一條縫……你們自己看啦。」
+
+眼前的景象：
 ① 冷藏櫃的門是開著的，地上一灘水。
 ② 十四個托盤上的標籤全部掉光，泡在地上的水裡。
 ③ 數一數，只剩十三盤，少了一盤。
@@ -240,8 +253,8 @@ const CH = [
 ・美玉姐（隔壁湯麵攤）：「我 4:00 來熬湯，跟阿春借了一盤軟管，就這樣。」
 ・花花（市場的野貓，阿凱常餵牠）：今天早上被看到蹲在冷藏櫃前面，舔地上的水。「喵。」
 
-阿春姨不想報警，三個都是熟人。她只想知道：到底發生了什麼事？少的那盤去哪了？
-各位偵探，請看看手機上自己的身分。` },
+阿春姨不想報警：「大家都是熟人，我只想弄清楚，少的那一盤去哪了？」
+各位偵探，請看看手機上自己的身分。你手上的線索，隔壁那位可能沒有。` },
 
  { id:'c1', sub:['forensic','phys'], links:{forensic:'呼吸系統：氣管和肺是空氣流經的「呼吸道與肺」；橫膈膜（肝連）是幫忙呼吸的肌肉，空氣不會流過它。',phys:'浮力與密度：肺泡裡充滿空氣，讓整塊肺的平均密度小於水，所以會浮起來；實心器官則會沉。'}, title:'第一章｜證物清點：哪一盤不見了？',
    story:`阿春姨的訂單只寫分類、不寫品名（她的老習慣）：
@@ -267,7 +280,10 @@ const CH = [
     chem:'7 號盤顏色淺粉紅，用手指壓下去，切面冒出細小氣泡；旁邊的肝、腰尺是深紅褐色。',
     weather:'（證人私下說）阿春姨告訴你：「昨天林大哥送來的時候，肺和氣管是連在一起的一大串，我才剪開分兩盤。」'
    },
-   after:'少的那盤是硬管。可是……美玉姐說她借走的是「軟管」。' },
+   after:`阿杰小聲問：「那我今天還能加點一份硬管嗎？」
+阿春姨看了他三秒：「……啊你們剛剛找不到的，就是那個啦！」
+
+少的那盤是硬管。可是……美玉姐說她借走的是「軟管」。` },
 
  { id:'c2', sub:['forensic','phys'], links:{forensic:'構造與功能：氣管靠一圈圈軟骨環維持管腔暢通；食道是肌肉管，平常塌扁，靠肌肉蠕動推送食物。',phys:'壓力：吸氣時氣管內壓力比外界低，管壁要有硬的支撐才不會被壓扁，就像吸管或水管的螺旋圈。'}, title:'第二章｜隔壁的湯鍋',
    story:`偵探們走到隔壁湯麵攤，美玉姐的大骨湯裡果然泡著一段管子。
@@ -389,7 +405,9 @@ const CH = [
 
 一盤黑白切裡，至少有兩頭豬、四雙手，還有基隆的天氣。
 
-美玉姐把那條硬管洗乾淨還回來——就是各位等一下桌上那條。` }
+美玉姐把那條硬管洗乾淨還回來——就是各位等一下桌上那條。
+
+阿春姨：「各位偵探，辛苦了。現在，換你們來點菜了！」` }
 ];
 const Q_CH = CH.map((c,i)=>c.opts?i:-1).filter(i=>i>=0);
 /* 第零號線索：每個角色的背景知識，每一題各一則（依題號，不寫章名以免爆雷） */
@@ -512,6 +530,7 @@ function host(){
     const lines=(sl.t||'').split('\n').filter(Boolean);
     let body=`<div class="stage"><div class="cam"><div class="bigt">${lines.map((l,k)=>`<div class="ln" style="--k:${k};margin-left:${k*1.1}em">${l.split(/　+/).filter(Boolean).map(w=>`<span class="pcard" style="--z:${-60*(lines.length-1-k)}px">${esc(w)}</span>`).join('')}</div>`).join('')}</div>${sl.s?`<div class="subt"><span class="pcard sub">${esc(sl.s)}</span></div>`:''}`;
     if(sl.kind==='four')body+=`<div class="four">${sl.items.map((x,k)=>`<div style="animation-delay:${1+k*.7}s"><b>${esc(x.n)}</b><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p></div>`).join('')}</div>`;
+    if(sl.kind==='chat')body+=`<div class="chat"><div class="chat-h">${esc(sl.group||'')}</div>${sl.items.map((x,k)=>`<div class="bub${x.me?' me':''}" style="animation-delay:${1.2+k*1.3}s"><i style="background:${x.c}">${esc(x.w.slice(-1))}</i><div><small>${esc(x.w)}</small><p>${esc(x.m)}</p></div></div>`).join('')}</div>`;
     if(sl.kind==='people')body+=`<div class="people${sl.items.some(x=>x.v)?' seq':''}">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava" style="background:${x.c}">${x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
     body+='</div></div>';
     const last=i===n-1;

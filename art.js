@@ -5,6 +5,42 @@ const T=(x,y,s,t,c='#fff7ef',w=700,a='middle')=>`<text x="${x}" y="${y}" font-si
 const tray=(x,y,c,lab)=>`<rect x="${x}" y="${y}" width="70" height="26" rx="5" fill="#d9d4cc"/><ellipse cx="${x+35}" cy="${y+10}" rx="26" ry="9" fill="${c}"/>${lab?`<rect x="${x+20}" y="${y+18}" width="30" height="7" fill="#fff"/>`:''}`;
 const drops=(x,y,n)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*11} ${y+(i%2)*6} q4 7 0 9 q-4 -2 0 -9z" fill="#8fd3ff"/>`).join('');
 return {
+market: W(`
+ <rect x="0" y="0" width="600" height="300" fill="#1b3550"/>
+ <rect x="0" y="0" width="600" height="70" fill="#0f243b"/><path d="M0 70 L600 70 L600 84 L0 84Z" fill="#2c4a66"/>
+ ${[40,170,300,430,560].map(x=>`<rect x="${x-4}" y="84" width="8" height="170" fill="#2c4a66"/>`).join('')}
+ ${[105,235,365,495].map(x=>`<circle cx="${x}" cy="100" r="9" fill="#ffd27a"/><path d="M${x-40} 250 L${x} 108 L${x+40} 250Z" fill="#ffd27a" opacity=".12"/><rect x="${x-46}" y="190" width="92" height="40" rx="4" fill="#3a5876"/>`).join('')}
+ <rect x="0" y="254" width="600" height="46" fill="#10273e"/>
+ ${[105,235,365,495].map(x=>`<ellipse cx="${x}" cy="272" rx="44" ry="5" fill="#ffd27a" opacity=".35"/>`).join('')}
+ ${Array.from({length:40},(_,i)=>`<path d="M${(i*53)%600} ${(i*37)%250} l-6 18" stroke="#9cc8e8" stroke-width="1.5" opacity=".5"/>`).join('')}
+ ${T(300,46,20,'信義市場','#ffd27a',900)}
+`),
+stall: W(`
+ <rect x="0" y="0" width="600" height="300" fill="#143252"/>
+ <rect x="40" y="170" width="520" height="16" rx="4" fill="#3a5876"/><rect x="40" y="186" width="520" height="90" fill="#22405e"/>
+ ${[0,1,2,3,4].map(i=>`<ellipse cx="${130+i*14}" cy="${160-i*6}" rx="60" ry="12" fill="#f4f1ea" stroke="#c9c3b8"/>`).join('')}
+ <ellipse cx="330" cy="158" rx="46" ry="12" fill="#f4f1ea" stroke="#c9c3b8"/>${Array.from({length:14},(_,i)=>`<rect x="${300+(i*7)%56}" y="${150+(i%3)*3}" width="16" height="2" fill="#f2c14e" transform="rotate(${i*13} 330 155)"/>`).join('')}
+ <rect x="430" y="96" width="34" height="62" rx="6" fill="#3b2315"/><rect x="438" y="80" width="18" height="18" rx="3" fill="#c0392b"/><rect x="433" y="116" width="28" height="22" fill="#f4f1ea"/>
+ ${T(447,131,9,'醬油膏','#3b2315',700)}${T(330,190,13,'薑絲','#fff7ef',400)}${T(130,200,13,'空盤疊好了','#fff7ef',400)}
+`),
+cat: W(`
+ <rect x="0" y="0" width="600" height="300" fill="#10273e"/>
+ <rect x="360" y="20" width="200" height="230" rx="8" fill="#6f7b86"/><rect x="368" y="28" width="184" height="214" rx="4" fill="#9fb4c4" opacity=".55"/>
+ <rect x="360" y="250" width="200" height="10" fill="#4b5560"/>
+ <ellipse cx="330" cy="270" rx="170" ry="16" fill="#5fb7e6" opacity=".5"/>
+ <path d="M150 262 Q140 200 168 176 L180 150 L196 172 Q214 168 230 172 L246 150 L254 178 Q276 206 262 262 Z" fill="#2b1a12"/>
+ <circle cx="196" cy="200" r="6" fill="#f5d547"/><circle cx="228" cy="200" r="6" fill="#f5d547"/><path d="M208 212 L216 212 L212 218Z" fill="#ff8a8a"/>
+ <path d="M262 250 Q300 240 296 210" stroke="#2b1a12" stroke-width="10" fill="none" stroke-linecap="round"/>
+ ${T(212,60,26,'「喵。」','#fff7ef',900)}
+`),
+chun: W(`
+ <rect x="0" y="0" width="600" height="300" fill="#143252"/>
+ <path d="M190 300 Q190 200 300 190 Q410 200 410 300Z" fill="#c2561a"/><rect x="250" y="210" width="100" height="90" fill="#f4f1ea" opacity=".9"/>
+ <circle cx="300" cy="130" r="58" fill="#f1c9a5"/><path d="M242 120 Q250 60 300 64 Q352 60 360 120 Q350 92 300 92 Q252 92 242 120Z" fill="#9a9a9a"/>
+ <circle cx="280" cy="132" r="5" fill="#2b1a12"/><circle cx="320" cy="132" r="5" fill="#2b1a12"/><path d="M286 160 Q300 152 314 160" stroke="#2b1a12" stroke-width="3" fill="none"/>
+ <g transform="rotate(-10 430 220)"><rect x="400" y="180" width="70" height="90" rx="3" fill="#fff7ef"/>${[0,1,2,3,4,5].map(i=>`<rect x="410" y="${194+i*11}" width="${30+(i*13)%22}" height="3" fill="#9aa3ab"/>`).join('')}</g>
+ ${T(435,170,13,'訂單','#fff7ef',700)}
+`),
 p: W(`
  <rect x="0" y="0" width="600" height="300" fill="#0f243b"/>
  <rect x="30" y="30" width="540" height="40" rx="6" fill="#ff8a1f"/>${T(300,58,22,'阿春黑白切','#2b1a12',900)}
