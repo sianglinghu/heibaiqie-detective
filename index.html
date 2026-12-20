@@ -171,14 +171,14 @@ body.host.banded .hv,body.host.banded .deck{padding-left:86px}
 
 /* ====== 3D 鏡頭推移文字卡（借 lyric video 手法，配色維持深藍） ====== */
 .stage{perspective:1300px;perspective-origin:40% 45%}
-.cam{transform-style:preserve-3d;animation:dolly 3.2s cubic-bezier(.15,.6,.2,1) both,drift 11s ease-in-out 3.2s infinite alternate}
-@keyframes drift{0%{transform:translateZ(0) rotateY(1deg) rotateX(0)}50%{transform:translate3d(-14px,-6px,40px) rotateY(-4deg) rotateX(2deg)}100%{transform:translate3d(10px,4px,-30px) rotateY(3deg) rotateX(-1.5deg)}}
+.cam{transform-style:preserve-3d;animation:dolly 3.2s cubic-bezier(.15,.6,.2,1) both,drift 7s ease-in-out 3.2s infinite alternate}
+@keyframes drift{0%{transform:translateZ(0) rotateY(1deg) rotateX(0)}50%{transform:translate3d(-40px,-14px,110px) rotateY(-11deg) rotateX(4deg)}100%{transform:translate3d(30px,10px,-90px) rotateY(9deg) rotateX(-3deg)}}
 @keyframes dolly{from{transform:translateZ(-420px) rotateY(-12deg) rotateX(6deg)}to{transform:translateZ(0) rotateY(1deg) rotateX(0)}}
 .cam.exit{animation:pass .43s cubic-bezier(.6,0,1,.6) forwards}
 @keyframes pass{to{transform:translateZ(1100px) rotateX(-8deg);opacity:0;filter:blur(12px)}}
-.bigt{transform-style:preserve-3d}.ln{margin:.12em 0;transform-style:preserve-3d;animation:bob 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
+.bigt{transform-style:preserve-3d}.bigt .pcard{white-space:nowrap}.ln{margin:.12em 0;transform-style:preserve-3d;animation:bob 4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
 .ln .pcard+.pcard{margin-left:.35em}
-@keyframes bob{0%{transform:translate3d(0,0,0) rotateY(-3deg)}100%{transform:translate3d(0,-12px,24px) rotateY(4deg)}}
+@keyframes bob{0%{transform:translate3d(0,0,0) rotateY(-8deg) rotateX(3deg)}100%{transform:translate3d(18px,-26px,70px) rotateY(8deg) rotateX(-3deg)}}
 .pcard{display:inline-block;padding:.08em .38em .12em;border-radius:6px;background:linear-gradient(135deg,rgba(42,142,191,.24),rgba(42,142,191,.08));border:1px solid rgba(120,200,240,.5);box-shadow:0 0 0 1px rgba(255,69,69,.12),0 0 34px rgba(42,142,191,.35),inset 0 0 18px rgba(120,200,240,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateZ(var(--z,0));transition:opacity .6s,filter .6s,transform .8s}
 .pcard.in{animation:cardin 1.3s cubic-bezier(.2,.85,.25,1) forwards}
 .pcard.fast{animation-duration:.25s}
@@ -208,9 +208,9 @@ body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 <div class="wrap" id="app"><h1>清晨四點五十分的信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
-<script src="art.js?v=12201236"></script>
-<script src="sfx.js?v=12201236"></script>
-<script src="slides.js?v=12201236"></script>
+<script src="art.js?v=12201241"></script>
+<script src="sfx.js?v=12201241"></script>
+<script src="slides.js?v=12201241"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -340,19 +340,19 @@ const CH = [
  { id:'c5a', sub:['weather','phys'], links:{weather:'濕度與露點：氣溫 15 度、相對濕度 80% 時露點約 11.6 度，低於露點的表面就會凝結出水珠，濕冷的基隆特別明顯。',phys:'相變：水蒸氣碰到冷表面放出熱量、凝結成液態水，跟冰飲料杯外面「冒汗」是同一件事。'}, title:'第五章（上）｜標籤是誰撕的？',
    story:`最後的謎團：冷藏櫃的門為什麼開著？標籤為什麼掉光？
 
-偵探們蹲下來看：托盤外面全是水珠，不是冰霜。標籤是用紙膠帶貼的。
+偵探們蹲下來看：托盤外面全是水珠，不是冰霜。標籤是文具行賣的自黏標籤貼紙，已經濕答答，字跡也暈開看不清楚了。
 窗外，是基隆冬天的東北季風，濕濕冷冷。`,
    q:'標籤是怎麼掉的？',
    opts:[
-    {t:'有人故意撕掉',fb:'可是三個人都沒有理由撕標籤，而且每一張都是濕的、膠面泡爛，不像被撕。'},
-    {t:'空氣中的水氣在冰冷托盤上凝結，把膠帶泡掉了',ok:true,fb:'沒錯！濕冷的空氣湧進冷藏櫃，碰到冰冷的托盤降到露點以下，水氣凝結成水，紙膠帶泡水失去黏性。沒有人撕標籤。'},
+    {t:'有人故意撕掉',fb:'可是三個人都沒有理由撕標籤，而且每一張都濕答答、字跡暈開，邊緣也沒有撕裂，不像被撕。'},
+    {t:'空氣中的水氣在冰冷托盤上凝結，把標籤泡掉了',ok:true,fb:'沒錯！濕冷的空氣湧進冷藏櫃，碰到冰冷的托盤降到露點以下，水氣凝結成水，紙標籤吸水變軟、背膠失去黏性就掉了，字跡也跟著暈開。沒有人撕標籤。'},
     {t:'冷凍結霜把標籤擠掉',fb:'這是冷藏櫃，不是冷凍庫。托盤上是水珠，不是霜。'},
     {t:'老鼠咬掉',fb:'標籤邊緣沒有咬痕，而且每一張都是濕的。'}
    ],
    clues:{
     weather:'你查了紀錄：昨晚市場一帶氣溫約 15 度，相對濕度約 80%。',
     phys:'冷藏櫃設定在 5 度，托盤摸起來冰冰的，外面布滿水珠。',
-    chem:'掉在地上的標籤全部濕透，膠面泡爛，邊緣沒有撕裂的痕跡。',
+    chem:'掉在地上的標籤全部濕透、字跡暈開，背膠沒有黏力了，邊緣沒有撕裂的痕跡。',
     forensic:'托盤外面是水珠，不是冰霜；地上那灘水是清的，沒有一點血水。'
    },
    after:`沒有人撕標籤，是基隆的空氣把它們「泡」掉的。
@@ -407,7 +407,7 @@ const BG = {
     c2:'軟骨的主要成分是膠原蛋白和蛋白多醣，煮過以後仍然是白色半透明、有脆度的組織，和肌肉一眼就分得出來。',
     c3:'膠原蛋白長時間加熱會水解成明膠。明膠溶在熱湯裡是液體，要冷卻後分子才會連成網狀、把水鎖住，變成凍；再加熱又會融化。',
     c4:'沒去勢的公豬，肉可能有「公豬騷味」（來自雄烯酮和糞臭素），所以台灣上市的公肉豬多半會去勢，叫閹公豬。',
-    c5a:'紙會吸水，吸水後纖維膨脹變軟；紙膠帶泡了水，黏著面就容易失效脫落。'
+    c5a:'紙會吸水，吸水後纖維膨脹變軟，自黏標籤的背膠就黏不住；文具用的水性墨水遇到水會溶開、往紙纖維裡擴散，字跡就暈開了。'
   },
   phys:{
     c1:'浮力：物體的平均密度比水小就會浮。肝、心、脾這類實心器官密度略大於水，會沉；肺裡有大量空氣，整體密度比水小，會浮。',
@@ -521,7 +521,14 @@ function host(){
       <button id="snext" style="font-size:20px;padding:14px 28px">${last?(c.opts?'開始討論與投票 ▶':'開始調查 ▶'):'下一張 ▶'}</button></div></div>`;
   }
   // 3D 文字卡依序推進：每一行像鏡頭推近、對焦到那張卡
+  // 大字卡不換行：太寬就整體縮小字級
+  function fitBig(){const b=document.querySelector('.cam .bigt');if(!b)return;b.style.fontSize='';
+    let fs=parseFloat(getComputedStyle(b).fontSize);
+    const over=()=>[...b.querySelectorAll('.ln')].some(l=>l.scrollWidth>l.clientWidth+1);
+    let n=0;while(over()&&fs>18&&n++<40){fs*=.94;b.style.fontSize=fs+'px'}}
+  addEventListener('resize',()=>fitBig());
   function typeIt(){
+    fitBig();if(document.fonts)document.fonts.ready.then(fitBig);
     clearTimeout(twTimer);typing=false;
     const cards=[...document.querySelectorAll('.cam .pcard')];if(!cards.length)return;
     let k=0;typing=true;
