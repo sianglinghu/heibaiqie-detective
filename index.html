@@ -12,7 +12,7 @@ window.FIREBASE_CONFIG = {databaseURL:"https://trytrypig-d45d1-default-rtdb.fire
 </script>
 <style>
 :root{--bg:#2b1a12;--card:#3d2619;--card2:#4e3122;--ink:#fff7ef;--mut:#d9c2ae;--acc:#ff8a1f;--ok:#2f9e57;--bad:#d9483b;--line:#2c4a66;--okbg:#24452f;--badbg:#552620;
---r-forensic:#ff8a1f;--r-chem:#5ec8e5;--r-phys:#f5d547;--r-weather:#9fd36b}
+--r-forensic:#c2561a;--r-chem:#7d4fc4;--r-phys:#a8780c;--r-weather:#3d8a3f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.2;margin:.2em 0 .5em}
@@ -130,6 +130,9 @@ body.host h1,body.host h2,body.host .hq,body.host .deck-top b,body.host .hv-top 
 body.host .bigt{font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.03em;text-shadow:0 4px 24px rgba(0,0,0,.35)}
 body.host .subt{font-family:"LXGW WenKai TC","Noto Serif TC",serif;color:#cfe3f2}
 body.host button{font-family:"Noto Serif TC",serif;font-weight:900}
+/* 科目色：深色＋白字 */
+.badge,.subj,.sband div{color:#fff !important}
+.ava{color:#fff}
 /* 側邊科目色帶 */
 .sband{position:fixed;left:0;top:0;bottom:0;width:58px;display:flex;flex-direction:column;z-index:5;box-shadow:4px 0 24px rgba(0,0,0,.3)}
 .sband div{flex:1;display:grid;place-items:center;writing-mode:vertical-rl;font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:22px;letter-spacing:.3em;color:#06182a;animation:bandin .8s ease-out both}
@@ -438,7 +441,7 @@ function recap(ch){
   return `<details class="card"><summary>📚 前情回顧（前 ${prev.length} 段）</summary>${prev.map(c=>`<h3 style="margin-top:14px">${esc(c.title)}</h3><div class="story">${esc(c.story)}</div>${c.after?`<div class="clue story">${esc(c.after)}</div>`:''}`).join('')}</details>`;
 }
 const SUBNAME={forensic:'生物',chem:'化學',phys:'物理',weather:'地球科學',logic:'科學推理'};
-const RCOL={forensic:'#ff9a3c',chem:'#5ec8e5',phys:'#f5d547',weather:'#9fd36b',logic:'#b8c7d6'};
+const RCOL={forensic:'#c2561a',chem:'#7d4fc4',phys:'#a8780c',weather:'#3d8a3f',logic:'#5a6f86'};
 function theme(st){const c=st&&CH[st.ch];const sb=(st&&st.phase!=='lobby'&&st.phase!=='end'&&c)?(c.sub||(c.links&&c.links.logic?['logic']:null)):null;
   document.body.removeAttribute('data-t');document.body.style.background='';
   let band=document.querySelector('.sband');const key=sb?sb.join(','):'';
@@ -456,7 +459,7 @@ function setFx(kind){let el=document.querySelector('.fx');if(el&&el.dataset.k===
     h+=`<i style="left:${l}%;${kind==='motes'?`top:${Math.random()*100}%;`:''}animation-duration:${d}s;animation-delay:${dl}s"></i>`}
   el.innerHTML=h;document.body.appendChild(el)}
 const subj=c=>c&&c.sub?c.sub.map(r=>`<span class="subj role-${r}">${SUBNAME[r]}</span>`).join(' '):'';
-const linkBox=c=>c&&c.links?`<div class="links"><b>🔬 這一題和哪些科目有關？</b>${Object.entries(c.links).map(([r,t])=>`<div class="lk"><span class="subj ${r==='logic'?'':'role-'+r}" style="${r==='logic'?'background:#ddd':''}">${SUBNAME[r]}</span> ${esc(t)}</div>`).join('')}</div>`:'';
+const linkBox=c=>c&&c.links?`<div class="links"><b>🔬 這一題和哪些科目有關？</b>${Object.entries(c.links).map(([r,t])=>`<div class="lk"><span class="subj" style="background:${RCOL[r]}">${SUBNAME[r]}</span> ${esc(t)}</div>`).join('')}</div>`:'';
 const art=id=>(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
@@ -475,7 +478,7 @@ function host(){
     if(sl.kind==='people')body+=`<div class="people">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava" style="background:${x.c}">${x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
     body+='</div>';
     const last=i===n-1;
-    return `<div class="deck"><div class="deck-top">${subj(c)}<b>${esc(c.title)}</b><span class="mut">${i+1} / ${n}</span></div>
+    return `<div class="deck"><div class="deck-top"><b>${esc(c.title)}</b><span class="mut">${i+1} / ${n}</span></div>
       <div class="slide ${vis?'has-v':''}">${vis}${body}</div>
       <div class="deck-nav"><div class="tools"><button class="ghost" id="sprev">◀ 上一張</button><button class="ghost" id="sfx">${window.SFX&&SFX.on?'🔊 音效開':'🔇 音效關'}</button><button class="ghost" id="replay">▶ 重播音效</button><button class="ghost" id="reset">重新開始</button></div>
       <button id="snext" style="font-size:20px;padding:14px 28px">${last?(c.opts?'開始討論與投票 ▶':'開始調查 ▶'):'下一張 ▶'}</button></div></div>`;
@@ -552,7 +555,7 @@ function host(){
         <div class="card" style="text-align:center"><div id="qr"></div><p style="font-size:20px;margin:10px 0 4px">手機掃碼加入</p><p style="font-size:28px;margin:0"><b>${n}</b> 位偵探已加入</p><div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${roster}</div></div>
       </div><div class="hv-bar">${tools}<button class="ghost" data-panel="names">👥 偵探名單</button></div></div>`;
     } else if(st.phase==='story'){
-      main=`<div class="hv"><div class="hv-top">${subj(c)}<b>${esc(c.title)}</b></div><div class="hv-main"><div class="story" style="font-size:22px;overflow:auto">${esc(c.story)}</div><div>${art(c.id)}</div></div><div class="hv-bar">${tools}<button id="go">${c.opts?'開始討論與投票 ▶':'下一段 ▶'}</button></div></div>`;
+      main=`<div class="hv"><div class="hv-top"><b>${esc(c.title)}</b></div><div class="hv-main"><div class="story" style="font-size:22px;overflow:auto">${esc(c.story)}</div><div>${art(c.id)}</div></div><div class="hv-bar">${tools}<button id="go">${c.opts?'開始討論與投票 ▶':'下一段 ▶'}</button></div></div>`;
     } else if(st.phase==='vote'||st.phase==='result'){
       const cnt=tally(votes,c.opts.length),tot=cnt.reduce((a,b)=>a+b,0),max=Math.max(...cnt);
       const res=st.phase==='result'?st.result:null;
@@ -570,7 +573,7 @@ function host(){
         right=`<div class="fb ${o.ok?'ok':'bad'}" style="font-size:clamp(18px,1.7vw,26px)">${esc(o.fb)}</div>`+(o.ok?linkBox(c):'')+(o.ok&&c.after?`<div class="story" style="font-size:clamp(16px,1.4vw,21px)">${esc(c.after)}</div>`:'');
         action=o.ok?`<button id="next">${st.ch+1<CH.length-1?'下一章 ▶':'看真相 ▶'}</button>`:`<button id="again">再討論一次，重新投票</button>`;}
       const pbtn=Object.entries(panels).map(([k,[t]])=>`<button class="ghost" data-panel="${k}">${t}${k==='missing'?`（${missing.length}）`:''}</button>`).join('');
-      main=`<div class="hv"><div class="hv-top">${subj(c)}<b>${esc(c.title)}</b><span style="flex:1"></span>${roster}</div>
+      main=`<div class="hv"><div class="hv-top"><b>${esc(c.title)}</b><span style="flex:1"></span>${roster}</div>
         <div class="hv-main"><div>${left}</div><div>${right}</div></div>
         <div class="hv-bar">${tools}<div class="tools">${pbtn}</div>${action}</div></div>`;
     } else if(st.phase==='end'){
@@ -655,7 +658,7 @@ function player(room){
     const mine=c.clues?.[me.role];
     const past=myClues(st.ch-1);
     let html=`<div class="row" style="justify-content:space-between">${roleBadge(me.role)}<span class="mut small">${esc(me.name)}</span></div>
-      <div style="margin-top:14px">${c.sub?`<div class="pband">${c.sub.map(r=>`<div style="background:${RCOL[r]}"></div>`).join('')}</div>`:''}${subj(c)}</div><h2 style="margin-top:0">${esc(c.title)}</h2>`;
+      <div style="margin-top:14px">${c.sub?`<div class="pband">${c.sub.map(r=>`<div style="background:${RCOL[r]}"></div>`).join('')}</div>`:''}</div><h2 style="margin-top:0">${esc(c.title)}</h2>`;
     const storyBlock=`<details class="card" ${st.phase==='story'?'open':''}><summary>📖 本章故事${st.phase==='story'?'':'（點開再看一次）'}</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}`;
     if(c.opts&&(st.phase==='vote'||st.phase==='result')){
       const res=st.phase==='result'?st.result:null;
