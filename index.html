@@ -168,6 +168,37 @@ body.host.banded .hv,body.host.banded .deck{padding-left:86px}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,-60px)}}
 .hv,.deck{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.slide,.vis,.optg .opt,.m .opt,.fb,.sband div{animation:none}.fx{display:none}}
+
+/* ====== 3D 鏡頭推移文字卡（借 lyric video 手法，配色維持深藍） ====== */
+.stage{perspective:1300px;perspective-origin:40% 45%}
+.cam{transform-style:preserve-3d;animation:dolly 9s cubic-bezier(.15,.6,.2,1) both}
+@keyframes dolly{from{transform:translateZ(-160px) rotateY(-5deg) rotateX(3deg)}to{transform:translateZ(0) rotateY(1deg) rotateX(0)}}
+.cam.exit{animation:pass .43s cubic-bezier(.6,0,1,.6) forwards}
+@keyframes pass{to{transform:translateZ(1100px) rotateX(-8deg);opacity:0;filter:blur(12px)}}
+.ln{margin:.06em 0}
+.pcard{display:inline-block;padding:.08em .38em .12em;border-radius:6px;background:linear-gradient(135deg,rgba(42,142,191,.24),rgba(42,142,191,.08));border:1px solid rgba(120,200,240,.5);box-shadow:0 0 0 1px rgba(255,69,69,.12),0 0 34px rgba(42,142,191,.35),inset 0 0 18px rgba(120,200,240,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateZ(var(--z,0));transition:opacity .6s,filter .6s,transform .8s}
+.pcard.in{animation:cardin 1s cubic-bezier(.2,.85,.25,1) forwards}
+.pcard.fast{animation-duration:.25s}
+@keyframes cardin{0%{opacity:0;transform:translate3d(0,-140px,-800px) rotateX(48deg);filter:blur(16px)}55%{opacity:1;filter:blur(3px)}80%{transform:translate3d(0,6px,30px) rotateX(-4deg);filter:blur(0)}100%{opacity:1;transform:translateZ(var(--z,0));filter:none}}
+.pcard.in.past{opacity:.45;filter:blur(2px)}
+.pcard.sub{font-size:.95em;border-color:rgba(255,223,0,.35);box-shadow:0 0 0 1px rgba(0,255,204,.12),0 0 26px rgba(42,142,191,.25)}
+.subt{opacity:1}
+body.host .bigt .pcard{text-shadow:-2px 0 rgba(255,69,69,.55),2px 0 rgba(0,255,204,.45),0 4px 24px rgba(0,0,0,.4)}
+body.host .subt .pcard{text-shadow:-1px 0 rgba(255,69,69,.45),1px 0 rgba(0,255,204,.35)}
+.four>div,.people.seq>div.on,.people>div{transform-origin:center bottom}
+@keyframes pop{0%{opacity:0;transform:translate3d(0,-60px,-500px) rotateX(40deg);filter:blur(10px)}70%{filter:blur(0)}100%{opacity:1;transform:none}}
+.slide{perspective:1300px}
+/* 底片顆粒、刮痕、色差邊、光暈 */
+body.host::before{content:'';position:fixed;inset:-50%;pointer-events:none;z-index:8;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8;background:linear-gradient(90deg,transparent 0 31%,rgba(255,255,255,.07) 31.1%,transparent 31.25%,transparent 72%,rgba(255,255,255,.05) 72.05%,transparent 72.15%),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45) 100%);box-shadow:inset 3px 0 0 rgba(255,69,69,.18),inset -3px 0 0 rgba(0,255,204,.16);animation:scratch 2.6s steps(1) infinite}
+@keyframes scratch{0%{background-position:0 0}33%{background-position:-180px 0}66%{background-position:260px 0}}
+.leak{position:fixed;inset:-20%;pointer-events:none;z-index:3;mix-blend-mode:screen;opacity:0;background:radial-gradient(circle at 78% 18%,rgba(255,69,69,.35),transparent 30%),radial-gradient(circle at 86% 30%,rgba(255,223,0,.28),transparent 28%),radial-gradient(circle at 70% 26%,rgba(0,255,204,.22),transparent 34%),radial-gradient(circle at 20% 80%,rgba(42,142,191,.35),transparent 40%)}
+.leak.go{animation:leak 1.4s ease-out}
+@keyframes leak{0%{opacity:0;transform:translateX(-4%)}25%{opacity:1}100%{opacity:0;transform:translateX(4%)}}
+.fx.stars i{width:var(--s);height:var(--s);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L11.6 7 L17 3 L13 8.4 L20 10 L13 11.6 L17 17 L11.6 13 L10 20 L8.4 13 L3 17 L7 11.6 L0 10 L7 8.4 L3 3 L8.4 7Z' fill='%23cfe6f7'/%3E%3C/svg%3E");opacity:var(--o);animation:par linear infinite alternate}
+@keyframes par{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx),-30px,0) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){body.host::before,body.host::after,.leak{animation:none}.cam,.pcard.in{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -455,8 +486,9 @@ function theme(st){const c=st&&CH[st.ch];const sb=(st&&st.phase!=='lobby'&&st.ph
 }
 function setFx(kind){let el=document.querySelector('.fx');if(el&&el.dataset.k===kind)return;el&&el.remove();if(!kind)return;
   el=document.createElement('div');el.className='fx '+kind;el.dataset.k=kind;
-  const n={rain:70,steam:9,motes:26,chill:0}[kind]||0;let h='';
+  const n={rain:70,steam:9,motes:26,chill:0,stars:46}[kind]||0;let h='';
   for(let i=0;i<n;i++){const l=Math.random()*100,d=(kind==='rain'?.6+Math.random()*.6:kind==='steam'?6+Math.random()*5:8+Math.random()*8),dl=-Math.random()*d;
+    if(kind==='stars'){const z=Math.random();h+=`<i style="left:${l}%;top:${Math.random()*100}%;--s:${4+z*16}px;--o:${.15+z*.5};--dx:${(z*60-10).toFixed(0)}px;animation-duration:${10+(1-z)*20}s;animation-delay:${-Math.random()*20}s"></i>`;continue}
     h+=`<i style="left:${l}%;${kind==='motes'?`top:${Math.random()*100}%;`:''}animation-duration:${d}s;animation-delay:${dl}s"></i>`}
   el.innerHTML=h;document.body.appendChild(el)}
 const subj=c=>c&&c.sub?c.sub.map(r=>`<span class="subj role-${r}">${SUBNAME[r]}</span>`).join(' '):'';
@@ -474,27 +506,32 @@ function host(){
   const CAT='<svg viewBox="0 0 64 64" width="46" height="46"><path d="M14 52 Q12 28 18 16 L24 26 Q32 22 40 26 L46 16 Q52 28 50 52 Z" fill="#2b1a12"/><circle cx="25" cy="36" r="3.5" fill="#f5d547"/><circle cx="39" cy="36" r="3.5" fill="#f5d547"/><path d="M30 43 L34 43 L32 46 Z" fill="#ff8a8a"/></svg>';
   function slideHTML(c,sl,i,n){
     const vis=sl.img?`<div class="vis"><img src="${esc(sl.img)}" alt=""></div>`:(sl.art&&window.ART&&ART[sl.art]?`<div class="vis">${ART[sl.art]}</div>`:'');
-    let body=`<div><div class="bigt tw" data-text="${esc(sl.t||'')}"></div>${sl.s?`<div class="subt">${esc(sl.s)}</div>`:''}`;
+    const lines=(sl.t||'').split('\n').filter(Boolean);
+    let body=`<div class="stage"><div class="cam"><div class="bigt">${lines.map((l,k)=>`<div class="ln"><span class="pcard" style="--z:${-60*(lines.length-1-k)}px">${esc(l)}</span></div>`).join('')}</div>${sl.s?`<div class="subt"><span class="pcard sub">${esc(sl.s)}</span></div>`:''}`;
     if(sl.kind==='four')body+=`<div class="four">${sl.items.map((x,k)=>`<div style="animation-delay:${1+k*.7}s"><b>${esc(x.n)}</b><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p></div>`).join('')}</div>`;
     if(sl.kind==='people')body+=`<div class="people${sl.items.some(x=>x.v)?' seq':''}">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava" style="background:${x.c}">${x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
-    body+='</div>';
+    body+='</div></div>';
     const last=i===n-1;
     return `<div class="deck"><div class="deck-top"><b>${esc(c.title)}</b><span class="mut">${i+1} / ${n}</span></div>
       <div class="slide ${vis?'has-v':''}">${vis}${body}</div>
       <div class="deck-nav"><div class="tools"><button class="ghost" id="sprev">◀ 上一張</button><button class="ghost" id="sfx">${window.SFX&&SFX.on?'🔊 音效開':'🔇 音效關'}</button><button class="ghost" id="replay">▶ 重播音效</button><button class="ghost" id="reset">重新開始</button></div>
       <button id="snext" style="font-size:20px;padding:14px 28px">${last?(c.opts?'開始討論與投票 ▶':'開始調查 ▶'):'下一張 ▶'}</button></div></div>`;
   }
+  // 3D 文字卡依序推進：每一行像鏡頭推近、對焦到那張卡
   function typeIt(){
-    clearInterval(twTimer);typing=false;
-    const el=document.querySelector('.tw');if(!el)return;
-    const txt=el.dataset.text||'',sub=document.querySelector('.subt');
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!txt){el.textContent=txt;sub&&sub.classList.add('show');return}
-    let k=0;typing=true;el.classList.add('cursor');
-    twTimer=setInterval(()=>{k++;el.textContent=[...txt].slice(0,k).join('');if(k>=[...txt].length){clearInterval(twTimer);typing=false;el.classList.remove('cursor');sub&&sub.classList.add('show')}},85);
+    clearTimeout(twTimer);typing=false;
+    const cards=[...document.querySelectorAll('.cam .pcard')];if(!cards.length)return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){cards.forEach(c=>c.classList.add('in'));return}
+    let k=0;typing=true;
+    const step=()=>{if(k>0)cards[k-1].classList.add('past');const c=cards[k];c.classList.add('in');flare();k++;
+      if(k<cards.length)twTimer=setTimeout(step,c.classList.contains('sub')?1300:1100);else{typing=false;setTimeout(()=>cards.forEach(x=>x.classList.remove('past')),900)}};
+    twTimer=setTimeout(step,250);
   }
-  function finishType(){clearInterval(twTimer);typing=false;const el=document.querySelector('.tw');if(el){el.textContent=el.dataset.text;el.classList.remove('cursor')}const sub=document.querySelector('.subt');sub&&sub.classList.add('show')}
+  function finishType(){clearTimeout(twTimer);typing=false;document.querySelectorAll('.cam .pcard').forEach(c=>{c.classList.add('in','fast');c.classList.remove('past')})}
+  function flare(){let f=document.querySelector('.leak');if(!f){f=document.createElement('div');f.className='leak';document.body.appendChild(f)}f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+  function exitThen(fn){const cam=document.querySelector('.cam');if(!cam||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}cam.classList.add('exit');setTimeout(fn,430)}
   function slideSfx(){const sl=(SLIDES[CH[st.ch].id]||[])[slide];if(sl&&sl.sfx&&window.SFX)SFX.play(sl.sfx)}
-  function nextSlide(){if(typing){finishType();return}const n=(SLIDES[CH[st.ch].id]||[]).length;if(slide<n-1){slide++;lastKey=null;render();slideSfx()}else goNext()}
+  function nextSlide(){if(typing){finishType();return}const n=(SLIDES[CH[st.ch].id]||[]).length;if(slide<n-1){exitThen(()=>{slide++;lastKey=null;render();slideSfx()})}else exitThen(goNext)}
   function goNext(){const c=CH[st.ch];if(c.opts)setState({phase:'vote'});else setState({ch:st.ch+1,phase:'story',round:0})}
   function prevSlide(){if(slide>0){slide--;lastKey=null;render();slideSfx()}else if(st.ch>0)setState({ch:st.ch-1,phase:'story',round:0,result:null});else setState({phase:'lobby'})}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openPanel){openPanel=null;render();return}if(!st||st.phase!=='story'||!SLIDES[CH[st.ch].id])return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();nextSlide()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prevSlide()}});
@@ -535,7 +572,7 @@ function host(){
       const sl=SLIDES[c.id],key='s|'+st.ch+'|'+slide+'|'+(window.SFX&&SFX.on);
       if(key===lastKey)return;lastKey=key;
       app.innerHTML=slideHTML(c,sl[slide],slide,sl.length);
-      setFx(sl[slide].fx||'motes');
+      setFx(sl[slide].fx||'stars');
       const ppl=document.querySelector('.people.seq');
       if(ppl){const tok=Symbol();seqTok=tok;const cards=[...ppl.children],its=sl[slide].items;
         (async()=>{await new Promise(r=>setTimeout(r,900));for(let k=0;k<cards.length;k++){if(seqTok!==tok)return;cards[k].classList.add('on');await SFX.voice(its[k].v);await new Promise(r=>setTimeout(r,250))}})();}
@@ -547,7 +584,7 @@ function host(){
       return;
     }
     lastKey=null;if(st.phase!=='story')slideCh=-1;
-    setFx(st.phase==='end'?null:'motes');
+    setFx('stars');
     const panels={names:['👥 偵探名單',names]};
     if(st.phase==='lobby'){
       main=`<div class="hv"><div class="hv-main" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center">
