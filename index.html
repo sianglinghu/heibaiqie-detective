@@ -198,7 +198,14 @@ body.host .subt .pcard{text-shadow:-1px 0 rgba(255,69,69,.45),1px 0 rgba(0,255,2
 .ava.pic{width:110px;height:110px;overflow:hidden;padding:0;border:3px solid rgba(255,255,255,.25)}.ava.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .bub i{overflow:hidden}.bub i img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .portrait{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 12%;float:right;margin:0 0 8px 12px;background:#22405e;border:3px solid rgba(255,255,255,.2)}
+/* 片尾聲明 */
+.disc-ov{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at center,rgba(20,50,82,.92),rgba(6,16,28,.97));display:grid;place-items:center;text-align:center;cursor:pointer}
+.disc-ov .bigt{font-size:clamp(40px,6vw,96px)}.disc-ov .ln{margin:.25em 0}
 /* 群組對話 */
+.k-chat .cam{display:flex;flex-direction:column;align-items:center;text-align:center}
+.k-chat .ln{margin-left:0!important}
+.k-chat .chat{margin:22px auto 0;width:min(860px,92%);text-align:left}
+.k-chat .bub p{font-size:clamp(19px,1.9vw,28px)}
 .chat{margin-top:18px;max-width:760px;background:rgba(10,26,44,.55);border:1px solid rgba(170,210,240,.18);border-radius:22px;padding:14px 18px 18px;backdrop-filter:blur(10px)}
 .chat-h{font-weight:700;color:#cfe3f2;font-size:18px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(170,210,240,.18);text-align:center}
 .bub{display:flex;gap:10px;align-items:flex-start;margin-top:12px;opacity:0;transform:translate3d(0,24px,-200px) rotateX(30deg);animation:bubin .55s cubic-bezier(.2,.9,.3,1.2) forwards}
@@ -224,9 +231,9 @@ body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 <div class="wrap" id="app"><h1>清晨四點五十分的信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
-<script src="art.js?v=12201332"></script>
-<script src="sfx.js?v=12201332"></script>
-<script src="slides.js?v=12201332"></script>
+<script src="art.js?v=12201345"></script>
+<script src="sfx.js?v=12201345"></script>
+<script src="slides.js?v=12201345"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -240,7 +247,9 @@ const ROLE_KEYS = Object.keys(ROLES);
 
 const CH = [
  { id:'p', title:'序章｜案發現場',
-   story:`12 月 22 日清晨 4:50，基隆下了一整夜的雨。
+   story:`這是一個平行時空：民國年代的基隆。大家穿舊式外套、撐老布傘、在騎樓下吃早餐——但每個人口袋裡都有手機。
+
+12 月 22 日清晨 4:50，基隆下了一整夜的雨。
 
 小林、阿德、阿杰和雨晴是四個愛逛市場的老朋友，每個月輪一個人挑地方吃早餐。四個人連吃頓飯都能為了「豬皮為什麼會變成凍」討論半天，乾脆把群組取名叫「黑白切偵探社」。
 
@@ -418,8 +427,13 @@ const CH = [
 
 美玉姐把那條硬管洗乾淨還回來——就是各位等一下桌上那條。
 
-阿春姨：「各位偵探，辛苦了。現在，換你們來點菜了！」` }
+阿春姨：「各位偵探，辛苦了。現在，換你們來點菜了！」
+
+——
+本故事純屬虛構，人物、店名與案情皆為杜撰。
+若有雷同，我也不知道為什麼。` }
 ];
+const DISC=['本故事純屬虛構','若有雷同','我也不知道為什麼'];
 const Q_CH = CH.map((c,i)=>c.opts?i:-1).filter(i=>i>=0);
 /* 第零號線索：每個角色的背景知識，每一題各一則（依題號，不寫章名以免爆雷） */
 const BG = {
@@ -525,9 +539,9 @@ function setFx(kind){let el=document.querySelector('.fx');if(el&&el.dataset.k===
   el.innerHTML=h;document.body.appendChild(el)}
 const subj=c=>c&&c.sub?c.sub.map(r=>`<span class="subj role-${r}">${SUBNAME[r]}</span>`).join(' '):'';
 const linkBox=c=>c&&c.links?`<div class="links"><b>🔬 這一題和哪些科目有關？</b>${Object.entries(c.links).map(([r,t])=>`<div class="lk"><span class="subj" style="background:${RCOL[r]}">${SUBNAME[r]}</span> ${esc(t)}</div>`).join('')}</div>`:'';
-const IMG={p:'fridge',c1:'c1_float',c2:'tubes',c3:'jelly',c4:'uterus',c5a:'labels',end:'platter'};
+const IMG={p:'fridge',c1:'c1_float',c2:'tubes',c3:'jelly',c4:'uterus',c5a:'wrapped',end:'end_all'};
 const PORTRAIT={forensic:'xiaolin',chem:'ade',phys:'ajie',weather:'yuqing'};
-const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
+const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp?v=12201345" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
 /* ============================== 主持人畫面 ============================== */
@@ -548,7 +562,7 @@ function host(){
     body+='</div></div>';
     const last=i===n-1;
     return `<div class="deck"><div class="deck-top"><b>${esc(c.title)}</b><span class="mut">${i+1} / ${n}</span></div>
-      <div class="slide ${vis?'has-v':''}">${vis}${body}</div>
+      <div class="slide ${vis?'has-v':''} k-${sl.kind||'t'}">${vis}${body}</div>
       <div class="deck-nav"><div class="tools"><button class="ghost" id="sprev">◀ 上一張</button><button class="ghost" id="sfx">${window.SFX&&SFX.on?'🔊 音效開':'🔇 音效關'}</button><button class="ghost" id="replay">▶ 重播音效</button><button class="ghost" id="reset">重新開始</button></div>
       <button id="snext" style="font-size:20px;padding:14px 28px">${last?(c.opts?'開始討論與投票 ▶':'開始調查 ▶'):'下一張 ▶'}</button></div></div>`;
   }
@@ -659,7 +673,7 @@ function host(){
         <div class="hv-main"><div>${left}</div><div>${right}</div></div>
         <div class="hv-bar">${tools}<div class="tools">${pbtn}</div>${action}</div></div>`;
     } else if(st.phase==='end'){
-      main=`<div class="hv"><div class="hv-top"><b>${esc(CH.at(-1).title)}</b></div><div class="hv-main" style="align-items:center"><div>${art('end')}<h2 style="margin-top:18px">🎉 黑白切偵探社，破案！</h2></div><div class="story" style="font-size:clamp(15px,1.35vw,20px)">${esc(CH.at(-1).story)}</div></div><div class="hv-bar">${tools}</div></div>`;
+      main=`<div class="hv"><div class="hv-top"><b>${esc(CH.at(-1).title)}</b></div><div class="hv-main" style="align-items:center"><div>${art('end')}<h2 style="margin-top:18px">🎉 黑白切偵探社，破案！</h2></div><div class="story" style="font-size:clamp(15px,1.35vw,20px)">${esc(CH.at(-1).story)}</div></div><div class="hv-bar">${tools}<button id="disc">片尾聲明 ▶</button></div></div>`;
     }
     if(openPanel&&panels[openPanel])main+=`<div class="ov" id="ov"><div class="ov-box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${panels[openPanel][0]}</h2><button class="ghost" id="ovx">✕ 關閉</button></div>${panels[openPanel][1]}</div></div>`;
     else openPanel=null;
@@ -681,6 +695,7 @@ function host(){
       setState({phase:'result',result:{opt}})});
     on('sfx',()=>{SFX.toggle();render()});
     on('replay',()=>{const c=CH[st.ch];SFX.scene(st.phase==='end'?'end':c.id)});
+    on('disc',()=>{const d=document.createElement('div');d.className='disc-ov stage';d.innerHTML='<div class="cam"><div class="bigt">'+DISC.map((l,k)=>'<div class="ln" style="--k:'+k+'"><span class="pcard">'+esc(l)+'</span></div>').join('')+'</div><p class="mut" style="margin-top:30px">（點一下關閉）</p></div>';d.onclick=()=>d.remove();document.body.appendChild(d);[...d.querySelectorAll('.pcard')].forEach((c,k)=>setTimeout(()=>c.classList.add('in'),300+k*1100))});
     on('again',()=>setState({phase:'vote',round:(st.round||0)+1,result:null}));
     on('next',()=>{const nx=st.ch+1;if(nx>=CH.length-1)setState({phase:'end',ch:CH.length-1,result:null});else setState({ch:nx,phase:'story',round:0,result:null})});
     on('back',()=>{if(st.phase==='result')setState({phase:'vote',result:null});else if(st.phase==='vote')setState({phase:'story'});else if(st.phase==='story'&&st.ch>0)setState({ch:st.ch-1,phase:'story',round:0,result:null});else if(st.phase==='end')setState({ch:CH.length-2,phase:'vote',round:0,result:null});else setState({phase:'lobby'})});
@@ -730,7 +745,7 @@ function player(room){
     }
     const R=ROLES[me.role];
     const roleCard=`<div class="card" style="border-top:8px solid var(--r-${me.role})">
-      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
+      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp?v=12201345" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
       <span class="badge role-${me.role}">專長：${esc(R.sub)}</span><p>${esc(R.bg)}</p>
       <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
     const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下遇到相關的題目，會再提醒你對應的那一則。</p>${Q_CH.filter(i=>BG[me.role][CH[i].id]).map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
