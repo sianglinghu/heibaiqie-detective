@@ -59,6 +59,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 <div class="wrap" id="app"><h1>凌晨五點的信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
+<script src="art.js"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -319,6 +320,12 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 let S; // store
 
 function tally(votes,n){const c=Array(n).fill(0);Object.values(votes||{}).forEach(v=>{if(v>=0&&v<n)c[v]++});return c}
+function recap(ch){
+  const prev=CH.slice(0,ch);
+  if(!prev.length)return '';
+  return `<details class="card"><summary>📚 前情回顧（前 ${prev.length} 段）</summary>${prev.map(c=>`<h3 style="margin-top:14px">${esc(c.title)}</h3><div class="story">${esc(c.story)}</div>${c.after?`<div class="clue story">${esc(c.after)}</div>`:''}`).join('')}</details>`;
+}
+const art=id=>(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
 /* ============================== 主持人畫面 ============================== */
@@ -359,12 +366,12 @@ function host(){
 每一章大家先在台下討論、交換線索，再用手機投票。</div>
       <button id="start" ${n?'':'disabled'}>人到齊了，開始故事</button>`;
     } else if(st.phase==='story'){
-      main=`<h2>${esc(c.title)}</h2><div class="card story">${esc(c.story)}</div>
+      main=`<h2>${esc(c.title)}</h2>${art(c.id)}<div class="card story">${esc(c.story)}</div>${recap(st.ch)}
       <button id="go">${c.opts?'開始討論與投票':'結束'}</button>`;
     } else if(st.phase==='vote'||st.phase==='result'){
       const cnt=tally(votes,c.opts.length),tot=cnt.reduce((a,b)=>a+b,0),max=Math.max(...cnt);
       const res=st.phase==='result'?st.result:null;
-      main=`<h2>${esc(c.title)}</h2><details class="card"><summary>故事</summary><div class="story">${esc(c.story)}</div></details>
+      main=`<h2>${esc(c.title)}</h2><details class="card" open><summary>📖 本章故事</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}
       <h2>${esc(c.q)}</h2>${st.round?`<p class="mut">第 ${st.round+1} 次投票</p>`:''}
       <div class="grid">${c.opts.map((o,i)=>{
         let cls='opt';if(res){if(i===res.opt)cls+=o.ok?' ok':' bad'}else if(i===pick)cls+=' picked';
@@ -377,7 +384,7 @@ function host(){
         if(o.ok){main+=c.after?`<div class="card story">${esc(c.after)}</div>`:'';main+=`<button id="next">${st.ch+1<CH.length-1?'下一章':'看真相'}</button>`}
         else main+=`<button id="again">再討論一次，重新投票</button>`;}
     } else if(st.phase==='end'){
-      main=`<h1>${esc(CH.at(-1).title)}</h1><div class="card story" style="font-size:19px">${esc(CH.at(-1).story)}</div><h2>🎉 黑白切偵探社，破案！</h2>`;
+      main=`<h1>${esc(CH.at(-1).title)}</h1>${art('end')}<div class="card story" style="font-size:19px">${esc(CH.at(-1).story)}</div><h2>🎉 黑白切偵探社，破案！</h2>`;
     }
     app.innerHTML=`<div class="hostcols"><div>${main}</div><div>${side}</div></div>`;
     const q=document.getElementById('qr');
@@ -442,13 +449,13 @@ function player(room){
       <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
     const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下每一題都會再提醒你對應的那一則。</p>${Q_CH.map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
     if(!st||st.phase==='lobby'){app.innerHTML=roleCard+`<div class="card mut">等主持人開始故事……</div>`+bgPack;return}
-    if(st.phase==='end'){app.innerHTML=`<h2>${esc(CH.at(-1).title)}</h2><div class="card story">${esc(CH.at(-1).story)}</div><h2>🎉 破案！謝謝各位偵探</h2>`;return}
+    if(st.phase==='end'){app.innerHTML=`<h2>${esc(CH.at(-1).title)}</h2>${art('end')}<div class="card story">${esc(CH.at(-1).story)}</div><h2>🎉 破案！謝謝各位偵探</h2>`;return}
     const c=CH[st.ch];
     const mine=c.clues?.[me.role];
     const past=myClues(st.ch-1);
     let html=`<div class="row" style="justify-content:space-between">${roleBadge(me.role)}<span class="mut small">${esc(me.name)}</span></div>
       <h2 style="margin-top:14px">${esc(c.title)}</h2>
-      <details class="card" ${st.phase==='story'?'open':''}><summary>故事</summary><div class="story">${esc(c.story)}</div></details>`;
+      <details class="card" ${st.phase==='story'?'open':''}><summary>📖 本章故事${st.phase==='story'?'':'（點開再看一次）'}</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}`;
     if(c.opts&&st.phase!=='story'){
       const bg=BG[me.role][c.id];
       if(bg)html+=`<div class="clue" style="border-color:var(--r-${me.role})"><b>📘 背景提示（${esc(R.sub)}）</b><br>${esc(bg)}</div>`;
