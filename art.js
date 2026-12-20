@@ -1,12 +1,12 @@
 /* 每章情境插圖（內嵌 SVG） */
 window.ART = (()=>{
-const W=(inner,bg='#3d2619')=>`<svg viewBox="0 0 600 300" role="img" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:14px;background:${bg}">${inner}</svg>`;
+const W=(inner,bg='#143252')=>`<svg viewBox="0 0 600 300" role="img" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:14px;background:${bg}">${inner}</svg>`;
 const T=(x,y,s,t,c='#fff7ef',w=700,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w}" text-anchor="${a}" font-family="Noto Sans TC,sans-serif">${t}</text>`;
 const tray=(x,y,c,lab)=>`<rect x="${x}" y="${y}" width="70" height="26" rx="5" fill="#d9d4cc"/><ellipse cx="${x+35}" cy="${y+10}" rx="26" ry="9" fill="${c}"/>${lab?`<rect x="${x+20}" y="${y+18}" width="30" height="7" fill="#fff"/>`:''}`;
 const drops=(x,y,n)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*11} ${y+(i%2)*6} q4 7 0 9 q-4 -2 0 -9z" fill="#8fd3ff"/>`).join('');
 return {
 p: W(`
- <rect x="0" y="0" width="600" height="300" fill="#24160f"/>
+ <rect x="0" y="0" width="600" height="300" fill="#0f243b"/>
  <rect x="30" y="30" width="540" height="40" rx="6" fill="#ff8a1f"/>${T(300,58,22,'阿春黑白切','#2b1a12',900)}
  <rect x="50" y="90" width="200" height="180" rx="8" fill="#9aa3ab"/><rect x="58" y="98" width="184" height="164" rx="4" fill="#cfe6f2"/>
  ${tray(70,110,'#e98aa0')}${tray(160,110,'#7a2e22')}${tray(70,150,'#b8435a')}${tray(160,150,'#e7c7a8')}${tray(70,190,'#a2362c')}${tray(160,190,'#f0d6c0')}
@@ -28,7 +28,7 @@ c1: W(`
 `),
 c2: W(`
  ${T(160,40,20,'美玉姐鍋裡的那條')}${T(440,40,20,'店裡還在的軟管')}
- <circle cx="160" cy="150" r="78" fill="#f3e3d3"/><circle cx="160" cy="150" r="52" fill="#3d2619"/>
+ <circle cx="160" cy="150" r="78" fill="#f3e3d3"/><circle cx="160" cy="150" r="52" fill="#143252"/>
  <path d="M90 120 A78 78 0 1 1 100 200" fill="none" stroke="#fff" stroke-width="12" opacity=".9"/>
  ${T(160,262,15,'切開後撐得圓圓的，一圈圈白色環','#fff7ef',400)}
  <path d="M360 150 q80 -46 160 0 q-80 40 -160 0z" fill="#c9776a"/><path d="M380 150 q60 -20 120 0 q-60 16 -120 0z" fill="#7d3a30"/>
@@ -64,7 +64,7 @@ c5a: W(`
 `,'#2f3b45'),
 c5b: W(`
  ${T(300,34,20,'凌晨時間線：誰在場？')}
- ${[1,2,3,4,5].map(h=>{const x=110+(h-1)*110;return `<path d="M${x} 50 L${x} 270" stroke="#6a4a38" stroke-dasharray="4 4"/>${T(x,292,14,h+':00','#d9c2ae',400)}`}).join('')}
+ ${[1,2,3,4,5].map(h=>{const x=110+(h-1)*110;return `<path d="M${x} 50 L${x} 270" stroke="#2c4a66" stroke-dasharray="4 4"/>${T(x,292,14,h+':00','#d9c2ae',400)}`}).join('')}
  ${T(60,95,15,'阿凱','#fff7ef',700,'middle')}<rect x="110" y="80" width="0" height="22"/><rect x="495" y="80" width="55" height="22" rx="6" fill="#9fd36b"/>${T(300,96,13,'不在（車上睡覺）','#d9c2ae',400)}
  ${T(60,155,15,'林大哥')}<rect x="385" y="140" width="28" height="22" rx="6" fill="#ff8a1f"/>
  ${T(60,215,15,'美玉姐')}<rect x="440" y="200" width="30" height="22" rx="6" fill="#5ec8e5"/>
