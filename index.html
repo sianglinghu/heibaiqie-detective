@@ -11,7 +11,7 @@
 window.FIREBASE_CONFIG = {databaseURL:"https://trytrypig-d45d1-default-rtdb.firebaseio.com",projectId:"trytrypig-d45d1"};
 </script>
 <style>
-:root{--bg:#2b1a12;--card:#3d2619;--card2:#4e3122;--ink:#fff7ef;--mut:#d9c2ae;--acc:#ff8a1f;--ok:#6fd08c;--bad:#ff6b5b;
+:root{--bg:#2b1a12;--card:#3d2619;--card2:#4e3122;--ink:#fff7ef;--mut:#d9c2ae;--acc:#ff8a1f;--ok:#2f9e57;--bad:#d9483b;--line:var(--line);--okbg:#24452f;--badbg:#552620;
 --r-forensic:#ff8a1f;--r-chem:#5ec8e5;--r-phys:#f5d547;--r-weather:#9fd36b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -36,27 +36,37 @@ input{font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2p
 .opt span{position:relative}
 .opt.mine{border-color:var(--acc)}
 .opt.picked{border-color:#fff}
-.opt.ok{border-color:var(--ok);background:#24452f}
-.opt.bad{border-color:var(--bad);background:#552620}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
 .cnt{float:right;position:relative}
 .badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;color:#2b1a12;font-size:15px}
 .role-forensic{background:var(--r-forensic)}.role-chem{background:var(--r-chem)}.role-phys{background:var(--r-phys)}.role-weather{background:var(--r-weather)}
 .clue{border-left:6px solid var(--acc);background:var(--card2);border-radius:10px;padding:12px 14px;margin:10px 0}
 .fb{font-size:20px;font-weight:700;padding:16px;border-radius:14px;margin:12px 0}
-.fb.ok{background:#24452f}.fb.bad{background:#552620}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+body{transition:background-color .5s}
+body[data-t]{--card:#fff;--ink:#2b1a12;--mut:#6e5847;--okbg:#cdeed6;--badbg:#f9d3cd}
+body[data-t=cream]{--bg:#fbf1e4;--card2:#f2e2cf;--line:#e0ccb4}
+body[data-t=forensic]{--bg:#ffe6cf;--card2:#ffd2a8;--line:#f0b989}
+body[data-t=chem]{--bg:#dcf2fa;--card2:#bfe5f3;--line:#97d0e6}
+body[data-t=phys]{--bg:#fcf3c8;--card2:#f5e48e;--line:#e3cf6a}
+body[data-t=weather]{--bg:#e3f3d3;--card2:#c8e6ab;--line:#a9d38a}
+body[data-t] .opt .bar{background:rgba(255,138,31,.35)}
+body[data-t] .clue{background:var(--card2)}
+.subj{display:inline-block;margin:0 0 6px;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:700;color:#2b1a12}
 .chip{background:var(--card2);border-radius:10px;padding:8px 12px}
 #qr{background:#fff;padding:12px;border-radius:12px;display:inline-block}
 .big{font-size:clamp(40px,8vw,90px);font-weight:900;letter-spacing:.06em;color:var(--acc)}
 .hostcols{display:grid;gap:18px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 @media(max-width:800px){.hostcols{grid-template-columns:minmax(0,1fr)}}
-table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #6a4a38;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .hide{display:none}
-.m .card{background:none;border-radius:0;padding:16px 0;margin:0;border-top:1px solid #6a4a38}
+.m .card{background:none;border-radius:0;padding:16px 0;margin:0;border-top:1px solid var(--line)}
 .m .card:first-child{border-top:0}
 .m h2{font-size:22px}.m h3{font-size:18px}
 .m .clue{margin:12px 0;border-top:0}
-.m>h2,.m>h3{padding-top:16px;border-top:1px solid #6a4a38;margin-top:8px}
+.m>h2,.m>h3{padding-top:16px;border-top:1px solid var(--line);margin-top:8px}
 .m .opt{margin:8px 0}
 @media(prefers-reduced-motion:reduce){.opt .bar{transition:none}}
 </style>
@@ -97,7 +107,7 @@ const CH = [
 阿春姨不想報警，三個都是熟人。她只想知道：到底發生了什麼事？少的那盤去哪了？
 各位偵探，請看看手機上自己的身分。` },
 
- { id:'c1', title:'第一章｜證物清點：哪一盤不見了？',
+ { id:'c1', sub:'phys', title:'第一章｜證物清點：哪一盤不見了？',
    story:`阿春姨的訂單只寫分類、不寫品名（她的老習慣）：
 ・血液會流過的管道與幫浦 2 盤
 ・空氣會流過的器官 2 盤
@@ -123,7 +133,7 @@ const CH = [
    },
    after:'少的那盤是硬管。可是……美玉姐說她借走的是「軟管」。' },
 
- { id:'c2', title:'第二章｜隔壁的湯鍋',
+ { id:'c2', sub:'forensic', title:'第二章｜隔壁的湯鍋',
    story:`偵探們走到隔壁湯麵攤，美玉姐的大骨湯裡果然泡著一段管子。
 撈起來，旁邊再擺上阿春姨店裡還在的那盤軟管一起比。`,
    q:'美玉姐鍋裡那條是什麼？',
@@ -145,7 +155,7 @@ const CH = [
 
 少的那盤找到了。但新的問題來了：4:00 以前標籤就掉光了。阿凱說他「一直都在」，他沒發現嗎？` },
 
- { id:'c3', title:'第三章｜結凍的滷汁',
+ { id:'c3', sub:'chem', title:'第三章｜結凍的滷汁',
    story:`回到阿春姨店裡，偵探們打開那鍋滷汁。
 這是一大鍋，大約 20 公升，昨晚放了豬皮和豬腳一起滷。5:00 打開時，整鍋從表面到鍋底都凝成了凍。
 
@@ -168,7 +178,7 @@ const CH = [
 
 所以凌晨 1:00 到 4:30，店裡根本沒人顧。那段時間來過的只有林大哥。` },
 
- { id:'c4', title:'第四章｜不可能的生腸',
+ { id:'c4', sub:'forensic', title:'第四章｜不可能的生腸',
    story:`偵探們回頭檢查 13 盤證物。
 其中「生小豬用的」那一盤——生腸——讓大家停了下來。
 
@@ -191,7 +201,7 @@ const CH = [
 一盤黑白切，本來就常常來自不只一頭豬。
 林大哥 3:30 確實來過，而且他會為了面子說小謊。那他說「門我有關好」，可信嗎？` },
 
- { id:'c5a', title:'第五章（上）｜標籤是誰撕的？',
+ { id:'c5a', sub:'weather', title:'第五章（上）｜標籤是誰撕的？',
    story:`最後的謎團：冷藏櫃的門為什麼開著？標籤為什麼掉光？
 
 偵探們蹲下來看：托盤外面全是水珠，不是冰霜。標籤是用紙膠帶貼的。
@@ -329,6 +339,9 @@ function recap(ch){
   if(!prev.length)return '';
   return `<details class="card"><summary>📚 前情回顧（前 ${prev.length} 段）</summary>${prev.map(c=>`<h3 style="margin-top:14px">${esc(c.title)}</h3><div class="story">${esc(c.story)}</div>${c.after?`<div class="clue story">${esc(c.after)}</div>`:''}`).join('')}</details>`;
 }
+const SUBNAME={forensic:'生物',chem:'化學',phys:'物理',weather:'地球科學'};
+function theme(st){const c=st&&CH[st.ch];document.body.dataset.t=(st&&st.phase!=='lobby'&&st.phase!=='end'&&c&&c.sub)?c.sub:'cream'}
+const subj=c=>c&&c.sub?`<div class="subj role-${c.sub}">本題相關科目：${SUBNAME[c.sub]}</div>`:'';
 const art=id=>(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
@@ -349,7 +362,7 @@ function host(){
 
   function render(){
     if(!st)return;
-    watchVotes();
+    watchVotes();theme(st);
     const n=Object.keys(players).length;
     const byRole=ROLE_KEYS.map(r=>[r,Object.values(players).filter(p=>p.role===r).length]);
     const c=CH[st.ch];
@@ -371,12 +384,12 @@ function host(){
 每一章大家先在台下討論、交換線索，再用手機投票。</div>
       <button id="start" ${n?'':'disabled'}>人到齊了，開始故事</button>`;
     } else if(st.phase==='story'){
-      main=`<h2>${esc(c.title)}</h2>${art(c.id)}<div class="card story">${esc(c.story)}</div>${recap(st.ch)}
+      main=`${subj(c)}<h2>${esc(c.title)}</h2>${art(c.id)}<div class="card story">${esc(c.story)}</div>${recap(st.ch)}
       <button id="go">${c.opts?'開始討論與投票':'結束'}</button>`;
     } else if(st.phase==='vote'||st.phase==='result'){
       const cnt=tally(votes,c.opts.length),tot=cnt.reduce((a,b)=>a+b,0),max=Math.max(...cnt);
       const res=st.phase==='result'?st.result:null;
-      main=`<h2>${esc(c.title)}</h2><details class="card" open><summary>📖 本章故事</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}
+      main=`${subj(c)}<h2>${esc(c.title)}</h2><details class="card" open><summary>📖 本章故事</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}
       ${missing.length?`<div class="card"><h3>🗂️ 沒有人拿到的角色提示</h3><p class="small mut">這場沒有人分到以下角色，他們的提示公開給大家參考。</p>${missing.map(r=>{const b=BG[r][c.id],k=c.clues?.[r];return (b||k)?`<div style="margin-top:10px">${roleBadge(r)}${b?`<div class="clue" style="border-color:var(--r-${r})"><b>📘 背景提示</b><br>${esc(b)}</div>`:''}${k?`<div class="clue"><b>🔍 現場線索</b><br>${esc(k)}</div>`:''}</div>`:''}).join('')||'<p class="small mut">這一題他們沒有提示。</p>'}</div>`:''}
       <h2>${esc(c.q)}</h2>${st.round?`<p class="mut">第 ${st.round+1} 次投票</p>`:''}
       <div class="grid">${c.opts.map((o,i)=>{
@@ -438,6 +451,7 @@ function player(room){
   }
 
   function render(){
+    theme(st);
     if(!me&&st&&st.phase&&st.phase!=='lobby'){
       app.innerHTML=`<h1>凌晨五點的信義市場</h1><div class="card">偵探社已經出發辦案了，這一場不開放中途加入。</div>`;return;
     }
@@ -463,7 +477,7 @@ function player(room){
     const mine=c.clues?.[me.role];
     const past=myClues(st.ch-1);
     let html=`<div class="row" style="justify-content:space-between">${roleBadge(me.role)}<span class="mut small">${esc(me.name)}</span></div>
-      <h2 style="margin-top:14px">${esc(c.title)}</h2>
+      <div style="margin-top:14px">${subj(c)}</div><h2 style="margin-top:0">${esc(c.title)}</h2>
       <details class="card" ${st.phase==='story'?'open':''}><summary>📖 本章故事${st.phase==='story'?'':'（點開再看一次）'}</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}`;
     if(c.opts&&st.phase!=='story'){
       const bg=BG[me.role][c.id];
