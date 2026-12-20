@@ -255,8 +255,7 @@ const BG = {
     c2:'軟骨的主要成分是膠原蛋白和蛋白多醣，煮過以後仍然是白色半透明、有脆度的組織，和肌肉一眼就分得出來。',
     c3:'膠原蛋白長時間加熱會水解成明膠。明膠溶在熱湯裡是液體，要冷卻後分子才會連成網狀、把水鎖住，變成凍；再加熱又會融化。',
     c4:'沒去勢的公豬，肉可能有「公豬騷味」（來自雄烯酮和糞臭素），所以台灣上市的公肉豬多半會去勢，叫閹公豬。',
-    c5a:'紙會吸水，吸水後纖維膨脹變軟；紙膠帶泡了水，黏著面就容易失效脫落。',
-    c5b:'很多變化都有速率，需要時間累積，例如滷汁冷到結凍、水珠凝結到滴落。看到「變化的程度」，就能反推「經過多少時間」。'
+    c5a:'紙會吸水，吸水後纖維膨脹變軟；紙膠帶泡了水，黏著面就容易失效脫落。'
   },
   phys:{
     c1:'浮力：物體的平均密度比水小就會浮。肝、心、脾這類實心器官密度略大於水，會沉；肺裡有大量空氣，整體密度比水小，會浮。',
@@ -270,7 +269,6 @@ const BG = {
     c1:'空氣大約 78% 是氮氣、21% 是氧氣。呼吸就是讓大氣中的氧氣進到肺泡，再把二氧化碳排出去。',
     c2:'氣體會從壓力高的地方流向壓力低的地方，風就是這樣形成的。吸氣時胸腔變大、肺內氣壓低於大氣壓，空氣才會流進去。',
     c3:'夜晚地面會向外輻射散熱。晴朗無雲時降溫多；多雲或下雨的夜晚，雲層像棉被，降溫很少。基隆冬天多雲多雨，夜裡溫度變化小。',
-    c4:'台灣的肉豬大約 7 個月（約 210 天）大上市。上市的豬有母豬，也有閹公豬。',
     c5a:'相對濕度越高，露點越接近氣溫。氣溫 15 度、相對濕度 80% 時，露點大約 11.6 度：任何比 11.6 度冷的表面都會冒出水珠。',
     c5b:'基隆冬天吹東北季風，又濕又冷。市場是半開放的空間，濕空氣會一直被送進來，但風吹不開有磁條的門。'
   }
@@ -447,7 +445,7 @@ function player(room){
       <div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
       <span class="badge role-${me.role}">專長：${esc(R.sub)}</span><p>${esc(R.bg)}</p>
       <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
-    const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下每一題都會再提醒你對應的那一則。</p>${Q_CH.map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
+    const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下遇到相關的題目，會再提醒你對應的那一則。</p>${Q_CH.filter(i=>BG[me.role][CH[i].id]).map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
     if(!st||st.phase==='lobby'){app.innerHTML=roleCard+`<div class="card mut">等主持人開始故事……</div>`+bgPack;return}
     if(st.phase==='end'){app.innerHTML=`<h2>${esc(CH.at(-1).title)}</h2>${art('end')}<div class="card story">${esc(CH.at(-1).story)}</div><h2>🎉 破案！謝謝各位偵探</h2>`;return}
     const c=CH[st.ch];
