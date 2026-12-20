@@ -15,7 +15,7 @@ p: W(`
  <rect x="120" y="276" width="22" height="9" fill="#fff" transform="rotate(-12 131 280)"/><rect x="220" y="280" width="22" height="9" fill="#fff" transform="rotate(10 231 284)"/>
  <rect x="400" y="170" width="130" height="90" rx="10" fill="#555"/><ellipse cx="465" cy="170" rx="65" ry="14" fill="#9b6b3a"/>
  <rect x="440" y="260" width="50" height="14" fill="#333"/>${T(465,225,15,'滷鍋：火關了','#fff7ef')}
- <circle cx="500" cy="110" r="32" fill="#fff7ef"/><path d="M500 110 L500 88 M500 110 L516 110" stroke="#2b1a12" stroke-width="4"/>${T(500,160,15,'清晨 4:50')}
+ <circle cx="500" cy="110" r="32" fill="#fff7ef"/><path d="M500 110 L481 99 M500 110 L509 122" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>${T(500,160,15,'清晨 4:50')}
 `),
 c1: W(`
  <rect x="30" y="30" width="230" height="240" rx="8" fill="#fff7ef"/>${T(145,62,18,'阿春姨的訂單','#2b1a12',900)}
