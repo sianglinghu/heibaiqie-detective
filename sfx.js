@@ -12,7 +12,7 @@ window.SFX = (()=>{
   /* 真實音效檔：放在 sfx/ 資料夾，檔名＝音效名稱.mp3（例如 sfx/fridge.mp3）。有檔案就播檔案，沒有就用合成音。 */
   const NAMES=['kai1','kai2','lin1','mei1','chun1','radio','fridge','tick','splash','bubble','gas','truck','beep','rain','drip','meow','ok','bad','fanfare'];
   const files={}, playing=new Set();
-  NAMES.forEach(n=>{const a=new Audio();a.preload='auto';a.addEventListener('canplaythrough',()=>files[n]=a,{once:true});a.src='sfx/'+n+'.mp3';});
+  NAMES.forEach(n=>{const a=new Audio();a.preload='auto';a.addEventListener('canplaythrough',()=>files[n]=a,{once:true});a.src='sfx/'+n+'.mp3?v=12201233';});
   function playFile(n){const a=files[n];if(!a)return false;const c=a.cloneNode();c.volume=.9;playing.add(c);c.addEventListener('ended',()=>playing.delete(c));c.play().catch(()=>{});return true;}
   function stop(){
     playing.forEach(a=>{try{a.pause()}catch(e){}}); playing.clear();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>凌晨五點的信義市場｜黑白切偵探社</title>
+<title>清晨四點五十分的信義市場｜黑白切偵探社</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@600;900&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
 <script>
@@ -167,19 +167,22 @@ body.host.banded .hv,body.host.banded .deck{padding-left:86px}
 .fx.motes i{width:4px;height:4px;border-radius:50%;background:rgba(190,220,245,.35);animation:drift ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,-60px)}}
 .hv,.deck{position:relative;z-index:2}
-@media(prefers-reduced-motion:reduce){.slide,.vis,.optg .opt,.m .opt,.fb,.sband div{animation:none}.fx{display:none}}
+@media(prefers-reduced-motion:reduce){body:not(.host) .m .opt,body:not(.host) .fb{animation:none}}
 
 /* ====== 3D 鏡頭推移文字卡（借 lyric video 手法，配色維持深藍） ====== */
 .stage{perspective:1300px;perspective-origin:40% 45%}
-.cam{transform-style:preserve-3d;animation:dolly 9s cubic-bezier(.15,.6,.2,1) both}
-@keyframes dolly{from{transform:translateZ(-160px) rotateY(-5deg) rotateX(3deg)}to{transform:translateZ(0) rotateY(1deg) rotateX(0)}}
+.cam{transform-style:preserve-3d;animation:dolly 3.2s cubic-bezier(.15,.6,.2,1) both,drift 11s ease-in-out 3.2s infinite alternate}
+@keyframes drift{0%{transform:translateZ(0) rotateY(1deg) rotateX(0)}50%{transform:translate3d(-14px,-6px,40px) rotateY(-4deg) rotateX(2deg)}100%{transform:translate3d(10px,4px,-30px) rotateY(3deg) rotateX(-1.5deg)}}
+@keyframes dolly{from{transform:translateZ(-420px) rotateY(-12deg) rotateX(6deg)}to{transform:translateZ(0) rotateY(1deg) rotateX(0)}}
 .cam.exit{animation:pass .43s cubic-bezier(.6,0,1,.6) forwards}
 @keyframes pass{to{transform:translateZ(1100px) rotateX(-8deg);opacity:0;filter:blur(12px)}}
-.ln{margin:.06em 0}
+.bigt{transform-style:preserve-3d}.ln{margin:.12em 0;transform-style:preserve-3d;animation:bob 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
+.ln .pcard+.pcard{margin-left:.35em}
+@keyframes bob{0%{transform:translate3d(0,0,0) rotateY(-3deg)}100%{transform:translate3d(0,-12px,24px) rotateY(4deg)}}
 .pcard{display:inline-block;padding:.08em .38em .12em;border-radius:6px;background:linear-gradient(135deg,rgba(42,142,191,.24),rgba(42,142,191,.08));border:1px solid rgba(120,200,240,.5);box-shadow:0 0 0 1px rgba(255,69,69,.12),0 0 34px rgba(42,142,191,.35),inset 0 0 18px rgba(120,200,240,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateZ(var(--z,0));transition:opacity .6s,filter .6s,transform .8s}
-.pcard.in{animation:cardin 1s cubic-bezier(.2,.85,.25,1) forwards}
+.pcard.in{animation:cardin 1.3s cubic-bezier(.2,.85,.25,1) forwards}
 .pcard.fast{animation-duration:.25s}
-@keyframes cardin{0%{opacity:0;transform:translate3d(0,-140px,-800px) rotateX(48deg);filter:blur(16px)}55%{opacity:1;filter:blur(3px)}80%{transform:translate3d(0,6px,30px) rotateX(-4deg);filter:blur(0)}100%{opacity:1;transform:translateZ(var(--z,0));filter:none}}
+@keyframes cardin{0%{opacity:0;transform:translate3d(-60px,-180px,-1100px) rotateX(62deg) rotateY(-18deg);filter:blur(20px)}55%{opacity:1;filter:blur(3px)}80%{transform:translate3d(0,6px,30px) rotateX(-4deg);filter:blur(0)}100%{opacity:1;transform:translateZ(var(--z,0));filter:none}}
 .pcard.in.past{opacity:.45;filter:blur(2px)}
 .pcard.sub{font-size:.95em;border-color:rgba(255,223,0,.35);box-shadow:0 0 0 1px rgba(0,255,204,.12),0 0 26px rgba(42,142,191,.25)}
 .subt{opacity:1}
@@ -198,16 +201,16 @@ body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 @keyframes leak{0%{opacity:0;transform:translateX(-4%)}25%{opacity:1}100%{opacity:0;transform:translateX(4%)}}
 .fx.stars i{width:var(--s);height:var(--s);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L11.6 7 L17 3 L13 8.4 L20 10 L13 11.6 L17 17 L11.6 13 L10 20 L8.4 13 L3 17 L7 11.6 L0 10 L7 8.4 L3 3 L8.4 7Z' fill='%23cfe6f7'/%3E%3C/svg%3E");opacity:var(--o);animation:par linear infinite alternate}
 @keyframes par{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx),-30px,0) rotate(25deg)}}
-@media(prefers-reduced-motion:reduce){body.host::before,body.host::after,.leak{animation:none}.cam,.pcard.in{animation:none;opacity:1}}
+
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><h1>凌晨五點的信義市場</h1><p class="mut">載入中……</p></div>
+<div class="wrap" id="app"><h1>清晨四點五十分的信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
-<script src="art.js"></script>
-<script src="sfx.js"></script>
-<script src="slides.js"></script>
+<script src="art.js?v=12201233"></script>
+<script src="sfx.js?v=12201233"></script>
+<script src="slides.js?v=12201233"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -221,7 +224,7 @@ const ROLE_KEYS = Object.keys(ROLES);
 
 const CH = [
  { id:'p', title:'序章｜案發現場',
-   story:`12 月 22 日清晨 5:00，基隆信義市場「阿春黑白切」（虛構店名）。
+   story:`12 月 22 日清晨 4:50，基隆信義市場「阿春黑白切」（虛構店名）。
 
 今天中午，阿春姨要送一盤「十四味全套」到基隆女中——就是各位等一下桌上那盤。
 
@@ -290,13 +293,13 @@ const CH = [
 
  { id:'c3', sub:['chem','phys'], links:{chem:'膠原蛋白長時間加熱水解成明膠；明膠溶液冷卻後分子連成網狀、把水鎖住，變成凝膠（就是滷汁結凍）。',phys:'比熱與熱傳：水的比熱大，大鍋湯熱容量大、相對表面積小，散熱很慢，要好幾個小時才會冷透。'}, title:'第三章｜結凍的滷汁',
    story:`回到阿春姨店裡，偵探們打開那鍋滷汁。
-這是一大鍋，大約 20 公升，昨晚放了豬皮和豬腳一起滷。5:00 打開時，整鍋從表面到鍋底都凝成了凍。
+這是一大鍋，大約 20 公升，昨晚放了豬皮和豬腳一起滷。4:50 打開時，整鍋從表面到鍋底都凝成了凍。
 
 阿凱堅持：「我 4:30 才關火的！」`,
    q:'阿凱說他 4:30 才關火，可信嗎？',
    opts:[
-    {t:'可信',fb:'30 分鐘，20 公升的熱湯不可能從中心冷透到結凍。再想想。'},
-    {t:'不可信，大概 4:00 才關的',fb:'一個小時也不夠讓 20 公升的熱湯冷透到鍋底。'},
+    {t:'可信',fb:'才 20 分鐘，20 公升的熱湯不可能從中心冷透到結凍。再想想。'},
+    {t:'不可信，大概 4:00 才關的',fb:'不到一個小時，也不夠讓 20 公升的熱湯冷透到鍋底。'},
     {t:'不可信，火至少好幾個小時前就關了',ok:true,fb:'沒錯！明膠要冷下來才會凝成凍。20 公升的熱湯散熱很慢，整鍋凍透要好幾個小時，火一定很早就關了。'},
     {t:'不可信，他根本沒開過火',fb:'阿春姨晚上 10 點離開時，滷鍋是滾的，阿凱有顧。所以火是開過的。'},
     {t:'證據不夠，不能判斷',fb:'其實線索夠了：結凍的原因、湯的份量、當晚氣溫，拼起來就能判斷。'}
@@ -368,7 +371,7 @@ const CH = [
     {t:'阿凱',fb:'別忘了滷鍋告訴我們的事：1:00 到 4:30 阿凱根本不在店裡。'},
     {t:'林大哥',ok:true,fb:'破案！4:00 以前唯一打開過冷藏櫃的，就是 3:30 來放貨的林大哥。他忙著把調來的生腸偷偷塞進去，門沒關好。'},
     {t:'美玉姐',fb:'美玉姐 4:00 才到，那時候標籤已經掉光，門早就開了一陣子。'},
-    {t:'阿春姨自己',fb:'阿春姨 5:00 才到店，那時一切都已經發生了。'},
+    {t:'阿春姨自己',fb:'阿春姨 4:50 才到店，那時一切都已經發生了。'},
     {t:'風吹開的',fb:'冷藏櫃的門有磁條，風吹不開。而且溫度紀錄是 3:32 開始上升，正好是有人來的時間。'},
     {t:'野貓',fb:'野貓打不開有磁條的冷藏櫃門。而且野貓應該會順便叼走一些內臟。'}
    ],
@@ -382,7 +385,7 @@ const CH = [
 03:30–04:00　基隆濕冷的空氣湧進冷藏櫃，托盤結滿水珠，標籤泡水掉光。（第五章）
 04:00　美玉姐來借軟管，標籤已經掉了，拿成硬管。（第一、二章）
 04:30　阿凱回來，看到一團亂，不敢講。（第三章）
-05:00　阿春姨到店，發現「案發現場」。
+04:50　阿春姨到店，發現「案發現場」。
 
 一盤黑白切裡，至少有兩頭豬、四雙手，還有基隆的天氣。
 
@@ -507,7 +510,7 @@ function host(){
   function slideHTML(c,sl,i,n){
     const vis=sl.img?`<div class="vis"><img src="${esc(sl.img)}" alt=""></div>`:(sl.art&&window.ART&&ART[sl.art]?`<div class="vis">${ART[sl.art]}</div>`:'');
     const lines=(sl.t||'').split('\n').filter(Boolean);
-    let body=`<div class="stage"><div class="cam"><div class="bigt">${lines.map((l,k)=>`<div class="ln"><span class="pcard" style="--z:${-60*(lines.length-1-k)}px">${esc(l)}</span></div>`).join('')}</div>${sl.s?`<div class="subt"><span class="pcard sub">${esc(sl.s)}</span></div>`:''}`;
+    let body=`<div class="stage"><div class="cam"><div class="bigt">${lines.map((l,k)=>`<div class="ln" style="--k:${k};margin-left:${k*1.1}em">${l.split(/　+/).filter(Boolean).map(w=>`<span class="pcard" style="--z:${-60*(lines.length-1-k)}px">${esc(w)}</span>`).join('')}</div>`).join('')}</div>${sl.s?`<div class="subt"><span class="pcard sub">${esc(sl.s)}</span></div>`:''}`;
     if(sl.kind==='four')body+=`<div class="four">${sl.items.map((x,k)=>`<div style="animation-delay:${1+k*.7}s"><b>${esc(x.n)}</b><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p></div>`).join('')}</div>`;
     if(sl.kind==='people')body+=`<div class="people${sl.items.some(x=>x.v)?' seq':''}">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava" style="background:${x.c}">${x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
     body+='</div></div>';
@@ -521,15 +524,14 @@ function host(){
   function typeIt(){
     clearTimeout(twTimer);typing=false;
     const cards=[...document.querySelectorAll('.cam .pcard')];if(!cards.length)return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){cards.forEach(c=>c.classList.add('in'));return}
     let k=0;typing=true;
     const step=()=>{if(k>0)cards[k-1].classList.add('past');const c=cards[k];c.classList.add('in');flare();k++;
-      if(k<cards.length)twTimer=setTimeout(step,c.classList.contains('sub')?1300:1100);else{typing=false;setTimeout(()=>cards.forEach(x=>x.classList.remove('past')),900)}};
+      if(k<cards.length)twTimer=setTimeout(step,c.classList.contains('sub')?1100:800);else{typing=false;setTimeout(()=>cards.forEach(x=>x.classList.remove('past')),900)}};
     twTimer=setTimeout(step,250);
   }
   function finishType(){clearTimeout(twTimer);typing=false;document.querySelectorAll('.cam .pcard').forEach(c=>{c.classList.add('in','fast');c.classList.remove('past')})}
   function flare(){let f=document.querySelector('.leak');if(!f){f=document.createElement('div');f.className='leak';document.body.appendChild(f)}f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
-  function exitThen(fn){const cam=document.querySelector('.cam');if(!cam||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}cam.classList.add('exit');setTimeout(fn,430)}
+  function exitThen(fn){const cam=document.querySelector('.cam');if(!cam){fn();return}cam.classList.add('exit');setTimeout(fn,430)}
   function slideSfx(){const sl=(SLIDES[CH[st.ch].id]||[])[slide];if(sl&&sl.sfx&&window.SFX)SFX.play(sl.sfx)}
   function nextSlide(){if(typing){finishType();return}const n=(SLIDES[CH[st.ch].id]||[]).length;if(slide<n-1){exitThen(()=>{slide++;lastKey=null;render();slideSfx()})}else exitThen(goNext)}
   function goNext(){const c=CH[st.ch];if(c.opts)setState({phase:'vote'});else setState({ch:st.ch+1,phase:'story',round:0})}
@@ -588,7 +590,7 @@ function host(){
     const panels={names:['👥 偵探名單',names]};
     if(st.phase==='lobby'){
       main=`<div class="hv"><div class="hv-main" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center">
-        <div><h1 style="font-size:clamp(40px,5vw,76px)">凌晨五點的信義市場</h1><h2 class="mut">黑白切偵探社・即時解謎</h2>
+        <div><h1 style="font-size:clamp(40px,5vw,76px)">清晨四點五十分的信義市場</h1><h2 class="mut">黑白切偵探社・即時解謎</h2>
         <p class="story" style="font-size:clamp(18px,1.8vw,26px)">用手機掃右邊的 QR code，輸入暱稱。
 系統會隨機分給你四種偵探身分之一，每種身分手上的線索都不一樣。
 每一章大家先在台下討論、交換線索，再用手機投票。</p>
@@ -675,10 +677,10 @@ function player(room){
   function render(){
     theme(st);
     if(!me&&st&&st.phase&&st.phase!=='lobby'){
-      app.innerHTML=`<h1>凌晨五點的信義市場</h1><div class="card">偵探社已經出發辦案了，這一場不開放中途加入。</div>`;return;
+      app.innerHTML=`<h1>清晨四點五十分的信義市場</h1><div class="card">偵探社已經出發辦案了，這一場不開放中途加入。</div>`;return;
     }
     if(!me){
-      app.innerHTML=`<h1>凌晨五點的信義市場</h1><p class="mut">黑白切偵探社</p>
+      app.innerHTML=`<h1>清晨四點五十分的信義市場</h1><p class="mut">黑白切偵探社</p>
       <div class="card"><label for="nm"><b>你的偵探暱稱</b></label><div style="height:8px"></div>
       <input id="nm" maxlength="16" autocomplete="nickname" placeholder="例如：生物老師小美">
       <div style="height:12px"></div><button id="join" style="width:100%">加入偵探社</button></div>`;
@@ -726,7 +728,7 @@ function player(room){
 
 /* ============================== 啟動 ============================== */
 function landing(){
-  app.innerHTML=`<h1>凌晨五點的信義市場</h1><p class="mut">黑白切偵探社・即時解謎</p>
+  app.innerHTML=`<h1>清晨四點五十分的信義市場</h1><p class="mut">黑白切偵探社・即時解謎</p>
   <div class="card"><label for="rm"><b>輸入房號加入</b></label><div style="height:8px"></div>
   <input id="rm" inputmode="numeric" maxlength="4" placeholder="四位數房號"><div style="height:12px"></div>
   <button id="go" style="width:100%">加入</button></div>
