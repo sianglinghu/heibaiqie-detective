@@ -52,6 +52,12 @@ input{font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2p
 table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #6a4a38;text-align:left;vertical-align:top}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .hide{display:none}
+.m .card{background:none;border-radius:0;padding:16px 0;margin:0;border-top:1px solid #6a4a38}
+.m .card:first-child{border-top:0}
+.m h2{font-size:22px}.m h3{font-size:18px}
+.m .clue{margin:12px 0;border-top:0}
+.m>h2,.m>h3{padding-top:16px;border-top:1px solid #6a4a38;margin-top:8px}
+.m .opt{margin:8px 0}
 @media(prefers-reduced-motion:reduce){.opt .bar{transition:none}}
 </style>
 </head>
@@ -347,8 +353,9 @@ function host(){
     const n=Object.keys(players).length;
     const byRole=ROLE_KEYS.map(r=>[r,Object.values(players).filter(p=>p.role===r).length]);
     const c=CH[st.ch];
-    const side=`<div class="card"><div id="qr"></div><p class="mut small" style="margin:8px 0 0">手機掃碼加入｜掃不到可手動輸入房號 <b style="color:var(--acc);font-size:18px">${room}</b></p>
-      <p class="small mut" style="word-break:break-all">${esc(joinURL)}</p>
+    const lobby=st.phase==='lobby';
+    const missing=ROLE_KEYS.filter(r=>!Object.values(players).some(p=>p.role===r));
+    const side=`<div class="card">${lobby?`<div id="qr"></div><p class="mut small" style="margin:8px 0 0">手機掃碼加入</p>`:`<p class="mut small" style="margin:0">遊戲進行中，不開放中途加入</p>`}
       <p><b>${n}</b> 位偵探已加入</p>
       <div class="grid" style="grid-template-columns:1fr 1fr">${byRole.map(([r,k])=>`<div class="chip">${roleBadge(r)} ${k} 人</div>`).join('')}</div>
       <details class="small"><summary>偵探名單</summary>${Object.values(players).map(p=>`<div>${esc(p.name)}・${esc(ROLES[p.role]?.name||'')}</div>`).join('')||'還沒有人'}</details>
@@ -370,6 +377,7 @@ function host(){
       const cnt=tally(votes,c.opts.length),tot=cnt.reduce((a,b)=>a+b,0),max=Math.max(...cnt);
       const res=st.phase==='result'?st.result:null;
       main=`<h2>${esc(c.title)}</h2><details class="card" open><summary>📖 本章故事</summary>${art(c.id)}<div class="story">${esc(c.story)}</div></details>${recap(st.ch)}
+      ${missing.length?`<div class="card"><h3>🗂️ 沒有人拿到的角色提示</h3><p class="small mut">這場沒有人分到以下角色，他們的提示公開給大家參考。</p>${missing.map(r=>{const b=BG[r][c.id],k=c.clues?.[r];return (b||k)?`<div style="margin-top:10px">${roleBadge(r)}${b?`<div class="clue" style="border-color:var(--r-${r})"><b>📘 背景提示</b><br>${esc(b)}</div>`:''}${k?`<div class="clue"><b>🔍 現場線索</b><br>${esc(k)}</div>`:''}</div>`:''}).join('')||'<p class="small mut">這一題他們沒有提示。</p>'}</div>`:''}
       <h2>${esc(c.q)}</h2>${st.round?`<p class="mut">第 ${st.round+1} 次投票</p>`:''}
       <div class="grid">${c.opts.map((o,i)=>{
         let cls='opt';if(res){if(i===res.opt)cls+=o.ok?' ok':' bad'}else if(i===pick)cls+=' picked';
@@ -430,8 +438,11 @@ function player(room){
   }
 
   function render(){
+    if(!me&&st&&st.phase&&st.phase!=='lobby'){
+      app.innerHTML=`<h1>凌晨五點的信義市場</h1><div class="card">偵探社已經出發辦案了，這一場不開放中途加入。</div>`;return;
+    }
     if(!me){
-      app.innerHTML=`<h1>凌晨五點的信義市場</h1><p class="mut">黑白切偵探社・房號 ${esc(room)}</p>
+      app.innerHTML=`<h1>凌晨五點的信義市場</h1><p class="mut">黑白切偵探社</p>
       <div class="card"><label for="nm"><b>你的偵探暱稱</b></label><div style="height:8px"></div>
       <input id="nm" maxlength="16" autocomplete="nickname" placeholder="例如：生物老師小美">
       <div style="height:12px"></div><button id="join" style="width:100%">加入偵探社</button></div>`;
@@ -446,7 +457,7 @@ function player(room){
       <span class="badge role-${me.role}">專長：${esc(R.sub)}</span><p>${esc(R.bg)}</p>
       <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
     const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下遇到相關的題目，會再提醒你對應的那一則。</p>${Q_CH.filter(i=>BG[me.role][CH[i].id]).map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
-    if(!st||st.phase==='lobby'){app.innerHTML=roleCard+`<div class="card mut">等主持人開始故事……</div>`+bgPack;return}
+    if(!st||st.phase==='lobby'){app.innerHTML=`<div class="m">${roleCard}<div class="card mut">等主持人開始故事……</div>${bgPack}</div>`;return}
     if(st.phase==='end'){app.innerHTML=`<h2>${esc(CH.at(-1).title)}</h2>${art('end')}<div class="card story">${esc(CH.at(-1).story)}</div><h2>🎉 破案！謝謝各位偵探</h2>`;return}
     const c=CH[st.ch];
     const mine=c.clues?.[me.role];
@@ -470,7 +481,7 @@ function player(room){
     } else if(st.phase==='story'){html+=`<p class="mut">先聽主持人說故事……</p>`}
     if(past.length)html+=`<details class="card"><summary>我的現場線索筆記（${past.length}）</summary>${past.map(x=>`<div class="clue"><b>${esc(CH[x.i].title)}</b><br>${esc(x.t)}</div>`).join('')}</details>`;
     html+=`<details class="card small"><summary>我的身分與背景知識</summary><p>${esc(R.name)}：${esc(R.bg)}</p>${bgPack}</details>`;
-    app.innerHTML=html;
+    app.innerHTML=`<div class="m">${html}</div>`;
     document.querySelectorAll('.opt[data-v]').forEach(b=>b.addEventListener('click',()=>{
       const i=+b.dataset.v;S.set(`${base}/votes/${st.ch}-${st.round||0}/${pid}`,i)}));
   }
