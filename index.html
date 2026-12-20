@@ -76,6 +76,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 
 <script src="qrcode.js"></script>
 <script src="art.js"></script>
+<script src="sfx.js"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -351,7 +352,8 @@ function host(){
   if(!room||params.has('new')){room=String(Math.floor(1000+Math.random()*9000));ls.set('hbq-host-room',room)}
   const base=`rooms/${room}`;
   const joinURL=location.origin+location.pathname+'?room='+room;
-  let st=null,players={},votes={},pick=null,unv=null,vk=null;
+  let st=null,players={},votes={},pick=null,unv=null,vk=null,lastSfx=null;
+  document.addEventListener('pointerdown',()=>window.SFX&&SFX.unlock(),{capture:true});
 
   S.get(base+'/state').then(v=>{if(!v)S.set(base+'/state',{ch:0,phase:'lobby',round:0})});
   S.on(base+'/state',v=>{st=v||{ch:0,phase:'lobby',round:0};pick=null;render()});
@@ -363,6 +365,16 @@ function host(){
   function render(){
     if(!st)return;
     watchVotes();theme(st);
+    const sk=st.phase+'|'+st.ch+'|'+(st.result?st.result.opt:'')+'|'+(st.round||0);
+    if(window.SFX&&sk!==lastSfx){
+      if(lastSfx!==null){
+        if(st.phase==='story')SFX.scene(CH[st.ch].id);
+        else if(st.phase==='result'&&st.result)SFX.result(!!CH[st.ch].opts[st.result.opt].ok);
+        else if(st.phase==='end')SFX.scene('end');
+        else if(st.phase==='lobby')SFX.stop();
+      }
+      lastSfx=sk;
+    }
     const n=Object.keys(players).length;
     const byRole=ROLE_KEYS.map(r=>[r,Object.values(players).filter(p=>p.role===r).length]);
     const c=CH[st.ch];
@@ -375,6 +387,7 @@ function host(){
       </div>
       <div class="card small mut">主持人工具：<div class="row" style="margin-top:8px">
        <button class="ghost" id="back">上一步</button><button class="ghost" id="reset">重新開始</button></div>
+       <div class="row" style="margin-top:8px"><button class="ghost" id="sfx">${window.SFX&&SFX.on?'🔊 音效：開':'🔇 音效：關'}</button><button class="ghost" id="replay">▶ 重播本段音效</button></div>
        <p>模式：${S.mode==='firebase'?'Firebase 即時同步':'本機測試（只能同一台電腦的分頁互通）'}</p></div>`;
     let main='';
     if(st.phase==='lobby'){
@@ -418,6 +431,8 @@ function host(){
     on('reveal',()=>{const c=CH[st.ch],cnt=tally(votes,c.opts.length),max=Math.max(...cnt);
       let opt=pick;if(opt==null){const tops=cnt.map((x,i)=>x===max?i:-1).filter(i=>i>=0);if(tops.length!==1)return;opt=tops[0]}
       setState({phase:'result',result:{opt}})});
+    on('sfx',()=>{SFX.toggle();render()});
+    on('replay',()=>{const c=CH[st.ch];SFX.scene(st.phase==='end'?'end':c.id)});
     on('again',()=>setState({phase:'vote',round:(st.round||0)+1,result:null}));
     on('next',()=>{const nx=st.ch+1;if(nx>=CH.length-1)setState({phase:'end',ch:CH.length-1,result:null});else setState({ch:nx,phase:'story',round:0,result:null})});
     on('back',()=>{if(st.phase==='result')setState({phase:'vote',result:null});else if(st.phase==='vote')setState({phase:'story'});else if(st.phase==='story'&&st.ch>0)setState({ch:st.ch-1,phase:'story',round:0,result:null});else if(st.phase==='end')setState({ch:CH.length-2,phase:'vote',round:0,result:null});else setState({phase:'lobby'})});
