@@ -10,7 +10,7 @@ window.SFX = (()=>{
   }
   const later=(ms,f)=>timers.push(setTimeout(f,ms));
   /* 真實音效檔：放在 sfx/ 資料夾，檔名＝音效名稱.mp3（例如 sfx/fridge.mp3）。有檔案就播檔案，沒有就用合成音。 */
-  const NAMES=['radio','fridge','tick','splash','bubble','gas','truck','beep','rain','drip','meow','ok','bad','fanfare'];
+  const NAMES=['kai1','kai2','lin1','mei1','chun1','radio','fridge','tick','splash','bubble','gas','truck','beep','rain','drip','meow','ok','bad','fanfare'];
   const files={}, playing=new Set();
   NAMES.forEach(n=>{const a=new Audio();a.preload='auto';a.addEventListener('canplaythrough',()=>files[n]=a,{once:true});a.src='sfx/'+n+'.mp3';});
   function playFile(n){const a=files[n];if(!a)return false;const c=a.cloneNode();c.volume=.9;playing.add(c);c.addEventListener('ended',()=>playing.delete(c));c.play().catch(()=>{});return true;}
@@ -124,6 +124,11 @@ window.SFX = (()=>{
     scene(id){ if(!on||!ctx()) return; stop(); if(id==='end'&&playFile('fanfare')) return; SCENE[id]&&SCENE[id](); },
     result(ok){ if(!on||!ctx()) return; if(playFile(ok?'ok':'bad')) return; ok?S.ok():S.bad(); },
     files:()=>Object.keys(files),
+    voice(name){ // 播一段人聲／音效，播完才 resolve；沒檔案或音效關閉時等一下就 resolve
+      return new Promise(res=>{ if(!on||!ctx()||!files[name]){ if(on&&S[name])S[name](); return setTimeout(res,1400); }
+        const c=files[name].cloneNode(); playing.add(c); const done=()=>{playing.delete(c);res()};
+        c.addEventListener('ended',done,{once:true}); c.addEventListener('error',done,{once:true}); c.play().catch(done); });
+    },
     stop
   };
 })();

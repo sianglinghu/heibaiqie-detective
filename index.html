@@ -133,6 +133,7 @@ body.host button{font-family:"Noto Serif TC",serif;font-weight:900}
 /* 科目色：深色＋白字 */
 .badge,.subj,.sband div{color:#fff !important}
 .ava{color:#fff}
+.people.seq>div{animation:none;opacity:0}.people.seq>div.on{animation:pop .6s forwards}
 /* 側邊科目色帶 */
 .sband{position:fixed;left:0;top:0;bottom:0;width:58px;display:flex;flex-direction:column;z-index:5;box-shadow:4px 0 24px rgba(0,0,0,.3)}
 .sband div{flex:1;display:grid;place-items:center;writing-mode:vertical-rl;font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:22px;letter-spacing:.3em;color:#06182a;animation:bandin .8s ease-out both}
@@ -469,13 +470,13 @@ function host(){
   if(!room||params.has('new')){room=String(Math.floor(1000+Math.random()*9000));ls.set('hbq-host-room',room)}
   const base=`rooms/${room}`;
   const joinURL=location.origin+location.pathname+'?room='+room;
-  let st=null,players={},votes={},pick=null,unv=null,vk=null,lastSfx=null,openPanel=null,slide=0,slideCh=-1,lastKey=null,twTimer=null,typing=false;
+  let st=null,players={},votes={},pick=null,unv=null,vk=null,lastSfx=null,openPanel=null,seqTok=null,slide=0,slideCh=-1,lastKey=null,twTimer=null,typing=false;
   const CAT='<svg viewBox="0 0 64 64" width="46" height="46"><path d="M14 52 Q12 28 18 16 L24 26 Q32 22 40 26 L46 16 Q52 28 50 52 Z" fill="#2b1a12"/><circle cx="25" cy="36" r="3.5" fill="#f5d547"/><circle cx="39" cy="36" r="3.5" fill="#f5d547"/><path d="M30 43 L34 43 L32 46 Z" fill="#ff8a8a"/></svg>';
   function slideHTML(c,sl,i,n){
     const vis=sl.img?`<div class="vis"><img src="${esc(sl.img)}" alt=""></div>`:(sl.art&&window.ART&&ART[sl.art]?`<div class="vis">${ART[sl.art]}</div>`:'');
     let body=`<div><div class="bigt tw" data-text="${esc(sl.t||'')}"></div>${sl.s?`<div class="subt">${esc(sl.s)}</div>`:''}`;
     if(sl.kind==='four')body+=`<div class="four">${sl.items.map((x,k)=>`<div style="animation-delay:${1+k*.7}s"><b>${esc(x.n)}</b><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p></div>`).join('')}</div>`;
-    if(sl.kind==='people')body+=`<div class="people">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava" style="background:${x.c}">${x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
+    if(sl.kind==='people')body+=`<div class="people${sl.items.some(x=>x.v)?' seq':''}">${sl.items.map((x,k)=>`<div style="animation-delay:${.8+k*.7}s"><div class="ava" style="background:${x.c}">${x.a==='cat'?CAT:esc(x.a)}</div><h3>${esc(x.h)}</h3><p class="mut">${esc(x.d)}</p><p class="q">${esc(x.q)}</p></div>`).join('')}</div>`;
     body+='</div>';
     const last=i===n-1;
     return `<div class="deck"><div class="deck-top"><b>${esc(c.title)}</b><span class="mut">${i+1} / ${n}</span></div>
@@ -535,6 +536,9 @@ function host(){
       if(key===lastKey)return;lastKey=key;
       app.innerHTML=slideHTML(c,sl[slide],slide,sl.length);
       setFx(sl[slide].fx||'motes');
+      const ppl=document.querySelector('.people.seq');
+      if(ppl){const tok=Symbol();seqTok=tok;const cards=[...ppl.children],its=sl[slide].items;
+        (async()=>{await new Promise(r=>setTimeout(r,900));for(let k=0;k<cards.length;k++){if(seqTok!==tok)return;cards[k].classList.add('on');await SFX.voice(its[k].v);await new Promise(r=>setTimeout(r,250))}})();}
       typeIt();
       const on=(id,f)=>{const e=document.getElementById(id);e&&e.addEventListener('click',f)};
       on('snext',nextSlide);on('sprev',prevSlide);
