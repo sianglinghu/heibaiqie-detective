@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凌晨五點的信義市場｜黑白切偵探社</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<script>
+/* ===== 把 Firebase 設定貼在這裡（null = 本機測試模式，只能同一台電腦多個分頁互通） ===== */
+window.FIREBASE_CONFIG = {databaseURL:"https://trytrypig-d45d1-default-rtdb.firebaseio.com",projectId:"trytrypig-d45d1"};
+</script>
+<style>
+:root{--bg:#2b1a12;--card:#3d2619;--card2:#4e3122;--ink:#fff7ef;--mut:#d9c2ae;--acc:#ff8a1f;--ok:#6fd08c;--bad:#ff6b5b;
+--r-forensic:#ff8a1f;--r-chem:#5ec8e5;--r-phys:#f5d547;--r-weather:#9fd36b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:.2em 0 .5em}
+h1{font-size:clamp(28px,5vw,52px);font-weight:900}
+h2{font-size:clamp(22px,3.4vw,36px);font-weight:900}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;min-height:48px;background:var(--acc);color:#2b1a12;font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+.opt:disabled{opacity:.6}.opt.ok:disabled,.opt.bad:disabled{opacity:1}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--mut);background:#fff;color:#2b1a12;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border-radius:18px;padding:18px 20px;margin:14px 0}
+.story{white-space:pre-line}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:3px solid transparent;font-weight:700;padding:14px 16px;position:relative;overflow:hidden}
+.opt .bar{position:absolute;inset:0 auto 0 0;background:rgba(255,138,31,.28);transition:width .4s}
+.opt span{position:relative}
+.opt.mine{border-color:var(--acc)}
+.opt.picked{border-color:#fff}
+.opt.ok{border-color:var(--ok);background:#24452f}
+.opt.bad{border-color:var(--bad);background:#552620}
+.cnt{float:right;position:relative}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;color:#2b1a12;font-size:15px}
+.role-forensic{background:var(--r-forensic)}.role-chem{background:var(--r-chem)}.role-phys{background:var(--r-phys)}.role-weather{background:var(--r-weather)}
+.clue{border-left:6px solid var(--acc);background:var(--card2);border-radius:10px;padding:12px 14px;margin:10px 0}
+.fb{font-size:20px;font-weight:700;padding:16px;border-radius:14px;margin:12px 0}
+.fb.ok{background:#24452f}.fb.bad{background:#552620}
+.chip{background:var(--card2);border-radius:10px;padding:8px 12px}
+#qr{background:#fff;padding:12px;border-radius:12px;display:inline-block}
+.big{font-size:clamp(40px,8vw,90px);font-weight:900;letter-spacing:.06em;color:var(--acc)}
+.hostcols{display:grid;gap:18px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media(max-width:800px){.hostcols{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #6a4a38;text-align:left;vertical-align:top}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){.opt .bar{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><h1>凌晨五點的信義市場</h1><p class="mut">載入中……</p></div>
+
+<script src="qrcode.js"></script>
+<script>
+{
+/* ============================== 故事資料 ============================== */
+const ROLES = {
+  forensic:{name:'法醫解剖師・小林',sub:'生物',bg:'前獸醫系助教，拆過上百副豬內臟，看一眼就知道是哪個器官、屬於哪個系統。你的專長是構造與器官系統。'},
+  chem:{name:'鑑識化學家・阿德',sub:'化學',bg:'食品檢驗所化驗員，什麼東西煮久了會變什麼、什麼遇水會壞掉，你最清楚。你的專長是加熱、蛋白質和材料。'},
+  phys:{name:'物理鑑識員・阿杰',sub:'物理',bg:'消防局火災鑑識出身，專看溫度、密度、壓力留下的痕跡。你的專長是浮力、熱的傳遞和儀器紀錄。'},
+  weather:{name:'氣象觀測員・雨晴',sub:'地球科學',bg:'基隆氣象站觀測員，基隆的雨和濕氣你記錄了一輩子。你的專長是氣溫、濕度和露點。'}
+};
+const ROLE_KEYS = Object.keys(ROLES);
+
+const CH = [
+ { id:'p', title:'序章｜案發現場',
+   story:`12 月 22 日清晨 5:00，基隆信義市場「阿春黑白切」（虛構店名）。
+
+今天中午，阿春姨要送一盤「十四味全套」到基隆女中——就是各位等一下桌上那盤。
+
+她一打開冷藏櫃就愣住了：
+① 冷藏櫃的門是開著的，地上一灘水。
+② 十四個托盤上的標籤全部掉光，泡在地上的水裡。
+③ 數一數，只剩十三盤，少了一盤。
+④ 昨晚一直開小火顧著的滷鍋，火是關的，整鍋滷汁從上到下凝成了凍。
+
+凌晨出入過現場的有三個人：
+・阿凱（店裡學徒，值夜班顧滷鍋）：「我一直都在。4:30 我才把滷鍋的火關掉，去後面洗東西，回來就變這樣了。」
+・林大哥（送貨的肉商）：「我 3:30 把貨放進冷藏櫃。今天送的全部是同一頭閹公豬的整副內臟。門我有關好。」
+・美玉姐（隔壁湯麵攤）：「我 4:00 來熬湯，跟阿春借了一盤軟管，就這樣。」
+
+阿春姨不想報警，三個都是熟人。她只想知道：到底發生了什麼事？少的那盤去哪了？
+各位偵探，請看看手機上自己的身分。` },
+
+ { id:'c1', title:'第一章｜證物清點：哪一盤不見了？',
+   story:`阿春姨的訂單只寫分類、不寫品名（她的老習慣）：
+・血液會流過的管道與幫浦 2 盤
+・空氣會流過的器官 2 盤
+・食物會經過、或幫忙消化的器官 5 盤
+・裝尿的 1 盤｜生小豬用的 1 盤｜過濾血液、跟免疫有關的 1 盤
+・一塊會呼吸的肌肉 1 盤｜嘴巴裡的軟骨 1 盤
+
+把剩下的 13 盤分類，哪一類少了？少的是哪一盤？`,
+   q:'不見的是哪一盤？',
+   opts:[
+    {t:'硬管（氣管）',ok:true,fb:'沒錯！「空氣會流過的器官」只剩一盤，而 7 號盤一丟進水裡就浮起來，那是豬肺。不見的是硬管。'},
+    {t:'豬肺',fb:'可是 7 號盤丟進水裡浮起來了。肝、脾、心都會沉，會浮的只有充滿肺泡空氣的肺。豬肺還在。'},
+    {t:'肝連（橫膈膜）',fb:'肝連在訂單上另外有一格：「一塊會呼吸的肌肉」。它幫忙呼吸，但空氣不會流過它。'},
+    {t:'軟管（食道）',fb:'軟管是「食物會經過」那一類，那一類 5 盤都還在。'},
+    {t:'白管（大動脈）',fb:'白管是「血液會流過的管道」，那一類豬心和白管都還在。'},
+    {t:'腰尺（脾臟）',fb:'腰尺是「過濾血液、跟免疫有關的」那一盤，還在托盤上。'}
+   ],
+   clues:{
+    forensic:'訂單第二格寫的是「空氣會流過的器官」，豬身上只有氣管和肺符合。橫膈膜（肝連）是幫忙呼吸的肌肉，空氣並不會流過它。',
+    phys:'你把 7 號盤丟進水桶，它浮起來了，其他盤都沉下去。生的肺泡裡充滿空氣，整體密度比水小。',
+    chem:'7 號盤顏色粉紅、像海綿，用手指壓下去，切面會冒出細小氣泡。',
+    weather:'（證人私下說）阿春姨告訴你：「昨天林大哥送來的時候，肺和氣管是連在一起的一大串，我才剪開分兩盤。」'
+   },
+   after:'少的那盤是硬管。可是……美玉姐說她借走的是「軟管」。' },
+
+ { id:'c2', title:'第二章｜隔壁的湯鍋',
+   story:`偵探們走到隔壁湯麵攤，美玉姐的大骨湯裡果然泡著一段管子。
+撈起來，旁邊再擺上阿春姨店裡還在的那盤軟管一起比。`,
+   q:'美玉姐鍋裡那條是什麼？',
+   opts:[
+    {t:'軟管（食道），她說的沒錯',fb:'再看一次：店裡那盤軟管切開是塌扁的，鍋裡這條卻撐得圓圓的。'},
+    {t:'硬管（氣管），她拿錯了',ok:true,fb:'沒錯！切開還撐得圓圓的、管壁一圈一圈白色軟骨環，是氣管。美玉姐沒說謊，她是拿錯了。'},
+    {t:'白管（大動脈）',fb:'白管管壁很厚、很有彈性，但裡面沒有一圈一圈的軟骨環。'},
+    {t:'粉腸（小腸）',fb:'小腸是很軟的肌肉管，切開會塌，也沒有軟骨環。'},
+    {t:'生腸（子宮）',fb:'生腸是軟的肌肉管，而且生腸那盤還在阿春姨店裡。'},
+    {t:'大腸頭（直腸）',fb:'大腸頭管壁厚但沒有軟骨，切開是塌的。'}
+   ],
+   clues:{
+    forensic:'氣管壁裡有一圈一圈的軟骨環，吸氣時管內壓力變低，軟骨把管子撐住才不會被壓扁；食道是肌肉管，平常是扁的，食物來了才靠肌肉撐開推下去。',
+    phys:'你捏了捏鍋裡那條：切開後管口還撐成圓形，用力捏扁，一放手就彈回來。',
+    chem:'你知道白管（大動脈）煮過會變白、管壁很厚很有彈性，但管壁裡沒有一圈圈的環。',
+    weather:'（證人私下說）美玉姐小聲跟你說：「我是用摸的挑的啦，那時候標籤都掉在地上了。」'
+   },
+   after:`美玉姐不好意思地補充：「我 4 點來的時候，標籤早就全部掉在地上了，我是憑感覺拿的。」
+
+少的那盤找到了。但新的問題來了：4:00 以前標籤就掉光了。阿凱說他「一直都在」，他沒發現嗎？` },
+
+ { id:'c3', title:'第三章｜結凍的滷汁',
+   story:`回到阿春姨店裡，偵探們打開那鍋滷汁。
+這是一大鍋，大約 20 公升，昨晚放了豬皮和豬腳一起滷。5:00 打開時，整鍋從表面到鍋底都凝成了凍。
+
+阿凱堅持：「我 4:30 才關火的！」`,
+   q:'阿凱說他 4:30 才關火，可信嗎？',
+   opts:[
+    {t:'可信',fb:'30 分鐘，20 公升的熱湯不可能從中心冷透到結凍。再想想。'},
+    {t:'不可信，大概 4:00 才關的',fb:'一個小時也不夠讓 20 公升的熱湯冷透到鍋底。'},
+    {t:'不可信，火至少好幾個小時前就關了',ok:true,fb:'沒錯！明膠要冷下來才會凝成凍。20 公升的熱湯散熱很慢，整鍋凍透要好幾個小時，火一定很早就關了。'},
+    {t:'不可信，他根本沒開過火',fb:'阿春姨晚上 10 點離開時，滷鍋是滾的，阿凱有顧。所以火是開過的。'},
+    {t:'證據不夠，不能判斷',fb:'其實線索夠了：結凍的原因、湯的份量、當晚氣溫，拼起來就能判斷。'}
+   ],
+   clues:{
+    chem:'豬皮、豬腳裡的膠原蛋白，長時間加熱會水解成明膠溶在湯裡。湯熱的時候是液體，要冷下來，明膠分子才會連成網狀、把水鎖住，變成凍。',
+    phys:'水的比熱大，20 公升接近沸騰的湯，體積大、表面積相對小，散熱很慢。要冷到整鍋中心都結凍，要好幾個小時；半小時頂多表面結一層膜，底下還是熱的。',
+    weather:'昨晚基隆市場一帶整夜大約 15 度，沒有寒流，不是特別冷的一晚。',
+    forensic:'（證人私下說）阿春姨告訴你：「昨晚 10 點我離開時，滷鍋是滾的，阿凱在顧。」'
+   },
+   after:`阿凱低下頭：「對不起……大概凌晨 1 點我就把火關了，跑去車上睡覺，4:30 才回來。回來看到一團亂，我怕被罵，就說我一直都在。」
+
+所以凌晨 1:00 到 4:30，店裡根本沒人顧。那段時間來過的只有林大哥。` },
+
+ { id:'c4', title:'第四章｜不可能的生腸',
+   story:`偵探們回頭檢查 13 盤證物。
+其中「生小豬用的」那一盤——生腸——讓大家停了下來。
+
+林大哥說過：「今天送的全部是同一頭閹公豬的整副內臟。」`,
+   q:'林大哥的話，哪一句光看桌上的證物就能證明是假的？',
+   opts:[
+    {t:'「我 3:30 來放貨」',fb:'這句目前沒有證據說它是假的，冷藏櫃的紀錄反而支持他 3:30 來過。'},
+    {t:'「全部是同一頭閹公豬的」',ok:true,fb:'沒錯！生腸是子宮，只有母豬才有。閹公豬是公的，不可能有生腸。這盤內臟至少來自兩頭豬。'},
+    {t:'「送的是整副內臟」',fb:'整副內臟本身沒有矛盾，問題在「它們是從哪頭豬來的」。'},
+    {t:'「門我有關好」',fb:'很可疑！可是光看桌上的證物還證明不了，先記下來，等一下會用到。'}
+   ],
+   clues:{
+    forensic:'生腸是豬的子宮（子宮角和子宮體），只有母豬才有。閹公豬是小時候去勢的公豬。',
+    chem:'（證人私下說）另一攤的老闆跟你說：「林大哥 3:30 多有跟我調一副生腸，說要補貨。」',
+    phys:'冷藏櫃的溫度紀錄器顯示：3:32 門被打開，之後櫃內溫度一路往上升，一直沒有降回來。',
+    weather:'你注意到：從 3:30 之後，冷藏櫃的溫度就跟著外面的空氣慢慢往上爬。'
+   },
+   after:`林大哥抓抓頭：「好啦……那頭閹公豬當然沒有生腸，但訂單上有，我就跟別攤調了一副母豬的生腸補上去，怕阿春說我缺貨。」
+
+一盤黑白切，本來就常常來自不只一頭豬。
+林大哥 3:30 確實來過，而且他會為了面子說小謊。那他說「門我有關好」，可信嗎？` },
+
+ { id:'c5a', title:'第五章（上）｜標籤是誰撕的？',
+   story:`最後的謎團：冷藏櫃的門為什麼開著？標籤為什麼掉光？
+
+偵探們蹲下來看：托盤外面全是水珠，不是冰霜。標籤是用紙膠帶貼的。
+窗外，是基隆冬天的東北季風，濕濕冷冷。`,
+   q:'標籤是怎麼掉的？',
+   opts:[
+    {t:'有人故意撕掉',fb:'可是三個人都沒有理由撕標籤，而且每一張都是濕的、膠面泡爛，不像被撕。'},
+    {t:'空氣中的水氣在冰冷托盤上凝結，把膠帶泡掉了',ok:true,fb:'沒錯！濕冷的空氣湧進冷藏櫃，碰到冰冷的托盤降到露點以下，水氣凝結成水，紙膠帶泡水失去黏性。沒有人撕標籤。'},
+    {t:'冷凍結霜把標籤擠掉',fb:'這是冷藏櫃，不是冷凍庫。托盤上是水珠，不是霜。'},
+    {t:'老鼠咬掉',fb:'標籤邊緣沒有咬痕，而且每一張都是濕的。'}
+   ],
+   clues:{
+    weather:'昨晚空氣約 15 度、相對濕度約 80%，露點大約 11～12 度。冷藏櫃的托盤只有 4～7 度，比露點低。',
+    phys:'冷的表面溫度低於露點，空氣中的水氣就會在上面凝結成水，跟冰飲料杯外面「冒汗」一樣。門開得越久，凝結的水越多。',
+    chem:'紙膠帶的膠泡了水就會失去黏性，紙也會泡軟。',
+    forensic:'托盤外面全是水珠，不是冰霜；地上那灘水是清的，沒有血水，不是內臟流出來的。'
+   },
+   after:`沒有人撕標籤，是基隆的空氣把它們「泡」掉的。
+而要凝結出那麼多水、讓每一張標籤都掉下來，冷藏櫃的門一定已經開了好一段時間。` },
+
+ { id:'c5b', title:'第五章（下）｜是誰讓門開著？',
+   story:`最後一題，沒有新的線索了。
+請把前面所有的結論拼起來：
+
+・第二章：4:00 美玉姐到的時候，標籤早就掉光了。
+・第三章：阿凱 1:00 到 4:30 都不在。
+・第四章：冷藏櫃 3:32 被打開後，溫度一路上升沒有降回來；林大哥會為了面子說小謊。
+・第五章（上）：標籤掉光，代表門已經開了好一段時間。`,
+   q:'是誰讓冷藏櫃的門一直開著？',
+   opts:[
+    {t:'阿凱',fb:'別忘了滷鍋告訴我們的事：1:00 到 4:30 阿凱根本不在店裡。'},
+    {t:'林大哥',ok:true,fb:'破案！4:00 以前唯一打開過冷藏櫃的，就是 3:30 來放貨的林大哥。他忙著把調來的生腸偷偷塞進去，門沒關好。'},
+    {t:'美玉姐',fb:'美玉姐 4:00 才到，那時候標籤已經掉光，門早就開了一陣子。'},
+    {t:'阿春姨自己',fb:'阿春姨 5:00 才到店，那時一切都已經發生了。'},
+    {t:'風吹開的',fb:'冷藏櫃的門有磁條，風吹不開。而且溫度紀錄是 3:32 開始上升，正好是有人來的時間。'},
+    {t:'野貓',fb:'野貓打不開有磁條的冷藏櫃門。而且野貓應該會順便叼走一些內臟。'}
+   ],
+   clues:{},
+   after:'' },
+
+ { id:'end', title:'真相｜這個案子沒有小偷',
+   story:`01:00　阿凱關掉滷鍋的火，跑去車上睡覺。（第三章）
+01:00–04:30　店裡沒人，滷汁慢慢冷卻、結凍。（第三章）
+03:30　林大哥送來閹公豬的內臟，再偷偷補上別攤調來的母豬生腸，匆忙中門沒關好。（第四、五章）
+03:30–04:00　基隆濕冷的空氣湧進冷藏櫃，托盤結滿水珠，標籤泡水掉光。（第五章）
+04:00　美玉姐來借軟管，標籤已經掉了，拿成硬管。（第一、二章）
+04:30　阿凱回來，看到一團亂，不敢講。（第三章）
+05:00　阿春姨到店，發現「案發現場」。
+
+一盤黑白切裡，至少有兩頭豬、四雙手，還有基隆的天氣。
+
+美玉姐把那條硬管洗乾淨還回來——就是各位等一下桌上那條。` }
+];
+const Q_CH = CH.map((c,i)=>c.opts?i:-1).filter(i=>i>=0);
+
+/* ============================== 資料同步層 ============================== */
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parts = p => p.split('/').filter(Boolean);
+
+function LocalStore(){
+  const KEY='hbq-local-db';
+  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  const subs=new Set();
+  const bc = 'BroadcastChannel' in window ? new BroadcastChannel('hbq') : null;
+  const fire=()=>{const db=read();subs.forEach(s=>s.cb(getAt(db,s.path)))};
+  const getAt=(db,p)=>parts(p).reduce((o,k)=>o==null?undefined:o[k],db);
+  const setAt=(db,p,v)=>{const ks=parts(p);let o=db;ks.slice(0,-1).forEach(k=>{if(typeof o[k]!=='object'||!o[k])o[k]={};o=o[k]});if(v===null)delete o[ks.at(-1)];else o[ks.at(-1)]=v;return db};
+  const save=db=>{localStorage.setItem(KEY,JSON.stringify(db));bc&&bc.postMessage(1);fire()};
+  bc&&(bc.onmessage=fire); addEventListener('storage',e=>e.key===KEY&&fire());
+  return {
+    mode:'local',
+    set:async(p,v)=>save(setAt(read(),p,v)),
+    update:async(p,obj)=>{const db=read();Object.entries(obj).forEach(([k,v])=>setAt(db,p+'/'+k,v));save(db)},
+    get:async p=>getAt(read(),p),
+    on:(p,cb)=>{const s={path:p,cb};subs.add(s);cb(getAt(read(),p));return()=>subs.delete(s)}
+  };
+}
+function FireStore(cfg){
+  firebase.initializeApp(cfg);
+  const db=firebase.database();
+  return {
+    mode:'firebase',
+    set:(p,v)=>db.ref(p).set(v),
+    update:(p,obj)=>db.ref(p).update(obj),
+    get:p=>db.ref(p).get().then(s=>s.val()),
+    on:(p,cb)=>{const r=db.ref(p);const h=s=>cb(s.val());r.on('value',h);return()=>r.off('value',h)}
+  };
+}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+
+/* ============================== 共用 ============================== */
+const app=document.getElementById('app');
+const params=new URLSearchParams(location.search);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let S; // store
+
+function tally(votes,n){const c=Array(n).fill(0);Object.values(votes||{}).forEach(v=>{if(v>=0&&v<n)c[v]++});return c}
+function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
+
+/* ============================== 主持人畫面 ============================== */
+function host(){
+  let room=ls.get('hbq-host-room');
+  if(!room||params.has('new')){room=String(Math.floor(1000+Math.random()*9000));ls.set('hbq-host-room',room)}
+  const base=`rooms/${room}`;
+  const joinURL=location.origin+location.pathname+'?room='+room;
+  let st=null,players={},votes={},pick=null,unv=null,vk=null;
+
+  S.get(base+'/state').then(v=>{if(!v)S.set(base+'/state',{ch:0,phase:'lobby',round:0})});
+  S.on(base+'/state',v=>{st=v||{ch:0,phase:'lobby',round:0};pick=null;render()});
+  S.on(base+'/players',v=>{players=v||{};render()});
+  function watchVotes(){const k=`${st.ch}-${st.round}`;if(k===vk)return;vk=k;unv&&unv();unv=S.on(`${base}/votes/${k}`,v=>{votes=v||{};render()})}
+
+  const setState=o=>S.set(base+'/state',{...st,...o});
+
+  function render(){
+    if(!st)return;
+    watchVotes();
+    const n=Object.keys(players).length;
+    const byRole=ROLE_KEYS.map(r=>[r,Object.values(players).filter(p=>p.role===r).length]);
+    const c=CH[st.ch];
+    const side=`<div class="card"><div class="row"><div id="qr"></div><div><div class="mut small">掃碼加入，房號</div><div class="big">${room}</div></div></div>
+      <p class="small mut" style="word-break:break-all">${esc(joinURL)}</p>
+      <p><b>${n}</b> 位偵探已加入</p>
+      <div class="grid" style="grid-template-columns:1fr 1fr">${byRole.map(([r,k])=>`<div class="chip">${roleBadge(r)} ${k} 人</div>`).join('')}</div>
+      <details class="small"><summary>偵探名單</summary>${Object.values(players).map(p=>`<div>${esc(p.name)}・${esc(ROLES[p.role]?.name||'')}</div>`).join('')||'還沒有人'}</details>
+      </div>
+      <div class="card small mut">主持人工具：<div class="row" style="margin-top:8px">
+       <button class="ghost" id="back">上一步</button><button class="ghost" id="reset">重新開始</button></div>
+       <p>模式：${S.mode==='firebase'?'Firebase 即時同步':'本機測試（只能同一台電腦的分頁互通）'}</p></div>`;
+    let main='';
+    if(st.phase==='lobby'){
+      main=`<h1>凌晨五點的信義市場</h1><h2 class="mut">黑白切偵探社・即時解謎</h2>
+      <div class="card story">請大家用手機掃右邊的 QR code，輸入暱稱。
+系統會隨機分給你四種偵探身分之一，每種身分手上的線索都不一樣。
+每一章大家先在台下討論、交換線索，再用手機投票。</div>
+      <button id="start" ${n?'':'disabled'}>人到齊了，開始故事</button>`;
+    } else if(st.phase==='story'){
+      main=`<h2>${esc(c.title)}</h2><div class="card story">${esc(c.story)}</div>
+      <button id="go">${c.opts?'開始討論與投票':'結束'}</button>`;
+    } else if(st.phase==='vote'||st.phase==='result'){
+      const cnt=tally(votes,c.opts.length),tot=cnt.reduce((a,b)=>a+b,0),max=Math.max(...cnt);
+      const res=st.phase==='result'?st.result:null;
+      main=`<h2>${esc(c.title)}</h2><details class="card"><summary>故事</summary><div class="story">${esc(c.story)}</div></details>
+      <h2>${esc(c.q)}</h2>${st.round?`<p class="mut">第 ${st.round+1} 次投票</p>`:''}
+      <div class="grid">${c.opts.map((o,i)=>{
+        let cls='opt';if(res){if(i===res.opt)cls+=o.ok?' ok':' bad'}else if(i===pick)cls+=' picked';
+        return `<button class="${cls}" data-o="${i}" ${res?'disabled':''}><div class="bar" style="width:${tot?cnt[i]/tot*100:0}%"></div><span>${'ABCDEF'[i]}．${esc(o.t)}</span><span class="cnt">${cnt[i]}</span></button>`}).join('')}</div>
+      <p class="mut">已投票 ${tot} / ${n}${!res?'。也可以點選項，由主持人直接決定。':''}</p>`;
+      if(!res){main+=`<button id="reveal" ${tot||pick!=null?'':'disabled'}>${pick!=null?'用「'+'ABCDEF'[pick]+'」揭曉':'用最多票的選項揭曉'}</button>`;
+        if(pick==null&&cnt.filter(x=>x===max&&max>0).length>1)main+=`<p class="mut">平手了，請點一個選項決定。</p>`;}
+      else{const o=c.opts[res.opt];
+        main+=`<div class="fb ${o.ok?'ok':'bad'}">${esc(o.fb)}</div>`;
+        if(o.ok){main+=c.after?`<div class="card story">${esc(c.after)}</div>`:'';main+=`<button id="next">${st.ch+1<CH.length-1?'下一章':'看真相'}</button>`}
+        else main+=`<button id="again">再討論一次，重新投票</button>`;}
+    } else if(st.phase==='end'){
+      main=`<h1>${esc(CH.at(-1).title)}</h1><div class="card story" style="font-size:19px">${esc(CH.at(-1).story)}</div><h2>🎉 黑白切偵探社，破案！</h2>`;
+    }
+    app.innerHTML=`<div class="hostcols"><div>${main}</div><div>${side}</div></div>`;
+    const q=document.getElementById('qr');
+    if(q&&window.qrcode){const g=qrcode(0,'M');g.addData(joinURL);g.make();q.innerHTML=g.createSvgTag({cellSize:5,margin:0,scalable:true});q.firstChild.style.width='200px';q.firstChild.style.height='200px'}
+    bind();
+  }
+  function bind(){
+    const on=(id,f)=>{const e=document.getElementById(id);e&&e.addEventListener('click',f)};
+    on('start',()=>setState({phase:'story',ch:0,round:0,result:null}));
+    on('go',()=>{const c=CH[st.ch];if(c.opts)setState({phase:'vote'});else setState({ch:st.ch+1,phase:'story',round:0})});
+    document.querySelectorAll('.opt[data-o]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.o;pick=pick===i?null:i;render()}));
+    on('reveal',()=>{const c=CH[st.ch],cnt=tally(votes,c.opts.length),max=Math.max(...cnt);
+      let opt=pick;if(opt==null){const tops=cnt.map((x,i)=>x===max?i:-1).filter(i=>i>=0);if(tops.length!==1)return;opt=tops[0]}
+      setState({phase:'result',result:{opt}})});
+    on('again',()=>setState({phase:'vote',round:(st.round||0)+1,result:null}));
+    on('next',()=>{const nx=st.ch+1;if(nx>=CH.length-1)setState({phase:'end',ch:CH.length-1,result:null});else setState({ch:nx,phase:'story',round:0,result:null})});
+    on('back',()=>{if(st.phase==='result')setState({phase:'vote',result:null});else if(st.phase==='vote')setState({phase:'story'});else if(st.phase==='story'&&st.ch>0)setState({ch:st.ch-1,phase:'story',round:0,result:null});else if(st.phase==='end')setState({ch:CH.length-2,phase:'vote',round:0,result:null});else setState({phase:'lobby'})});
+    on('reset',()=>{const b=document.getElementById('reset');if(b.dataset.sure){S.set(base,{state:{ch:0,phase:'lobby',round:0}})}else{b.dataset.sure=1;b.textContent='再按一次確定清空'}});
+  }
+}
+
+/* ============================== 玩家畫面 ============================== */
+function player(room){
+  const base=`rooms/${room}`;
+  const pkey='hbq-pid-'+room;
+  // 本機測試模式用 sessionStorage，讓同一台電腦的每個分頁都是不同玩家
+  const idStore=S.mode==='local'?{get:k=>sessionStorage.getItem(k),set:(k,v)=>sessionStorage.setItem(k,v)}:ls;
+  let pid=idStore.get(pkey),me=null,st=null,myVote=null,unv=null,vk=null;
+  if(!pid){pid='p'+Math.random().toString(36).slice(2,10);idStore.set(pkey,pid)}
+
+  S.on(`${base}/players/${pid}`,v=>{me=v;render()});
+  S.on(base+'/state',v=>{st=v;watchVote();render()});
+  function watchVote(){if(!st)return;const k=`${st.ch}-${st.round||0}`;if(k===vk)return;vk=k;unv&&unv();unv=S.on(`${base}/votes/${k}/${pid}`,v=>{myVote=v??null;render()})}
+
+  async function join(name){
+    const ps=await S.get(base+'/players')||{};
+    const cnt=ROLE_KEYS.map(r=>Object.values(ps).filter(p=>p.role===r).length);
+    const min=Math.min(...cnt);const pool=ROLE_KEYS.filter((r,i)=>cnt[i]===min);
+    const role=pool[Math.floor(Math.random()*pool.length)];
+    await S.set(`${base}/players/${pid}`,{name:name.slice(0,16),role,t:Date.now()});
+  }
+
+  function myClues(upTo){
+    return Q_CH.filter(i=>i<=upTo).map(i=>({i,t:CH[i].clues?.[me.role]})).filter(x=>x.t);
+  }
+
+  function render(){
+    if(!me){
+      app.innerHTML=`<h1>凌晨五點的信義市場</h1><p class="mut">黑白切偵探社・房號 ${esc(room)}</p>
+      <div class="card"><label for="nm"><b>你的偵探暱稱</b></label><div style="height:8px"></div>
+      <input id="nm" maxlength="16" autocomplete="nickname" placeholder="例如：生物老師小美">
+      <div style="height:12px"></div><button id="join" style="width:100%">加入偵探社</button></div>`;
+      const b=document.getElementById('join'),i=document.getElementById('nm');
+      const go=()=>{const v=i.value.trim();if(!v){i.focus();return}b.disabled=true;b.textContent='分配身分中……';join(v)};
+      b.addEventListener('click',go);i.addEventListener('keydown',e=>e.key==='Enter'&&go());
+      return;
+    }
+    const R=ROLES[me.role];
+    const roleCard=`<div class="card" style="border-top:8px solid var(--r-${me.role})">
+      <div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
+      <span class="badge role-${me.role}">專長：${esc(R.sub)}</span><p>${esc(R.bg)}</p>
+      <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
+    if(!st||st.phase==='lobby'){app.innerHTML=roleCard+`<div class="card mut">等主持人開始故事……</div>`;return}
+    if(st.phase==='end'){app.innerHTML=`<h2>${esc(CH.at(-1).title)}</h2><div class="card story">${esc(CH.at(-1).story)}</div><h2>🎉 破案！謝謝各位偵探</h2>`;return}
+    const c=CH[st.ch];
+    const mine=c.clues?.[me.role];
+    const past=myClues(st.ch-1);
+    let html=`<div class="row" style="justify-content:space-between">${roleBadge(me.role)}<span class="mut small">${esc(me.name)}</span></div>
+      <h2 style="margin-top:14px">${esc(c.title)}</h2>
+      <details class="card" ${st.phase==='story'?'open':''}><summary>故事</summary><div class="story">${esc(c.story)}</div></details>`;
+    if(c.opts&&st.phase!=='story'){
+      html+=mine?`<div class="clue"><b>🔍 你的線索</b><br>${esc(mine)}</div>`:`<div class="clue">這一章你沒有新線索，翻翻你之前的筆記。</div>`;
+    }
+    if(c.opts&&(st.phase==='vote'||st.phase==='result')){
+      const res=st.phase==='result'?st.result:null;
+      html+=`<h3>${esc(c.q)}</h3>`+c.opts.map((o,i)=>{let cls='opt';if(res){if(i===res.opt)cls+=o.ok?' ok':' bad'}else if(i===myVote)cls+=' mine';
+        return `<button class="${cls}" data-v="${i}" ${res?'disabled':''} style="margin:8px 0"><span>${'ABCDEF'[i]}．${esc(o.t)}${i===myVote?'　✔ 我的票':''}</span></button>`}).join('');
+      if(res){const o=c.opts[res.opt];html+=`<div class="fb ${o.ok?'ok':'bad'}">${esc(o.fb)}</div>`;
+        if(o.ok&&c.after)html+=`<div class="card story">${esc(c.after)}</div>`;
+        html+=`<p class="mut">${o.ok?'等主持人進入下一章……':'等主持人開放重新投票……'}</p>`}
+      else html+=`<p class="mut small">先跟大家討論再投，投完還可以改。</p>`;
+    } else if(st.phase==='story'){html+=`<p class="mut">先聽主持人說故事……</p>`}
+    if(past.length)html+=`<details class="card"><summary>我的線索筆記（${past.length}）</summary>${past.map(x=>`<div class="clue"><b>${esc(CH[x.i].title)}</b><br>${esc(x.t)}</div>`).join('')}</details>`;
+    html+=`<details class="card small"><summary>我的身分</summary>${esc(R.name)}：${esc(R.bg)}</details>`;
+    app.innerHTML=html;
+    document.querySelectorAll('.opt[data-v]').forEach(b=>b.addEventListener('click',()=>{
+      const i=+b.dataset.v;S.set(`${base}/votes/${st.ch}-${st.round||0}/${pid}`,i)}));
+  }
+}
+
+/* ============================== 啟動 ============================== */
+function landing(){
+  app.innerHTML=`<h1>凌晨五點的信義市場</h1><p class="mut">黑白切偵探社・即時解謎</p>
+  <div class="card"><label for="rm"><b>輸入房號加入</b></label><div style="height:8px"></div>
+  <input id="rm" inputmode="numeric" maxlength="4" placeholder="四位數房號"><div style="height:12px"></div>
+  <button id="go" style="width:100%">加入</button></div>
+  <p class="small mut">主持人請開 <a style="color:var(--acc)" href="?host">主持人畫面</a></p>`;
+  const go=()=>{const v=document.getElementById('rm').value.trim();if(/^\d{4}$/.test(v))location.search='?room='+v};
+  document.getElementById('go').addEventListener('click',go);
+  document.getElementById('rm').addEventListener('keydown',e=>e.key==='Enter'&&go());
+}
+
+(async()=>{
+  try{
+    if(window.FIREBASE_CONFIG){
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+      S=FireStore(window.FIREBASE_CONFIG);
+    } else S=LocalStore();
+  }catch(e){app.innerHTML='<h2>連線失敗</h2><p>請確認網路後重新整理。</p>';return}
+  if(params.has('host'))host();
+  else if(params.get('room'))player(params.get('room'));
+  else landing();
+})();
+}
+</script>
+</body>
+</html>
