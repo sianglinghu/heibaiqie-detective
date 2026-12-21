@@ -230,12 +230,12 @@ body.host::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><h1>清晨四點五十分的信義市場</h1><p class="mut">載入中……</p></div>
+<div class="wrap" id="app"><h1>清晨四點五十分的<br>信義市場</h1><p class="mut">載入中……</p></div>
 
 <script src="qrcode.js"></script>
-<script src="art.js?v=12201512"></script>
-<script src="sfx.js?v=12201512"></script>
-<script src="slides.js?v=12201512"></script>
+<script src="art.js?v=12210357"></script>
+<script src="sfx.js?v=12210357"></script>
+<script src="slides.js?v=12210357"></script>
 <script>
 {
 /* ============================== 故事資料 ============================== */
@@ -542,11 +542,11 @@ function setFx(kind){let el=document.querySelector('.fx');if(el&&el.dataset.k===
 const subj=c=>c&&c.sub?c.sub.map(r=>`<span class="subj role-${r}">${SUBNAME[r]}</span>`).join(' '):'';
 const linkBox=c=>c&&c.links?`<div class="links"><b>🔬 這一題和哪些科目有關？</b>${Object.entries(c.links).map(([r,t])=>`<div class="lk"><span class="subj" style="background:${RCOL[r]}">${SUBNAME[r]}</span> ${esc(t)}</div>`).join('')}</div>`:'';
 const IMG={p:'fridge',c1:'c1_float',c2:'tubes',c3:'jelly',c4:'uterus',c5a:'wrapped',end:'end_all'};
-const IMGV='12201422';
+const IMGV='12210357';
 // 預先載入所有投影片圖片，避免切頁時才下載
 if(/host/.test(location.search))setTimeout(()=>{try{Object.values(window.SLIDES||{}).flat().forEach(s=>{if(s.img)(new Image()).src=s.img+'?v='+IMGV;(s.items||[]).forEach(x=>{if(x.img)(new Image()).src=x.img+'?v='+IMGV;});});}catch(e){}},500);
 const PORTRAIT={forensic:'xiaolin',chem:'ade',phys:'ajie',weather:'yuqing'};
-const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp?v=12201422" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
+const art=id=>IMG[id]?`<div class="vis cut" style="margin:12px 0"><img src="img/${IMG[id]}.webp?v=12210357" alt=""></div>`:(window.ART&&ART[id])?`<div style="margin:12px 0">${ART[id]}</div>`:'';
 function roleBadge(r){return `<span class="badge role-${r}">${esc(ROLES[r].name)}</span>`}
 
 /* ============================== 主持人畫面 ============================== */
@@ -648,7 +648,7 @@ function host(){
     const panels={names:['👥 偵探名單',names]};
     if(st.phase==='lobby'){
       main=`<div class="hv"><div class="hv-main" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center">
-        <div><h1 style="font-size:clamp(40px,5vw,76px)">清晨四點五十分的信義市場</h1><h2 class="mut">黑白切偵探社・即時解謎</h2>
+        <div><h1 style="font-size:clamp(40px,5vw,76px)">清晨四點五十分的<br>信義市場</h1><h2 class="mut">黑白切偵探社・即時解謎</h2>
         <p class="story" style="font-size:clamp(18px,1.8vw,26px)">用手機掃右邊的 QR code，輸入暱稱。
 系統會隨機分給你四種偵探身分之一，每種身分手上的線索都不一樣。
 每一章大家先在台下討論、交換線索，再用手機投票。</p>
@@ -736,10 +736,10 @@ function player(room){
   function render(){
     theme(st);
     if(!me&&st&&st.phase&&st.phase!=='lobby'){
-      app.innerHTML=`<h1>清晨四點五十分的信義市場</h1><div class="card">偵探社已經出發辦案了，這一場不開放中途加入。</div>`;return;
+      app.innerHTML=`<h1>清晨四點五十分的<br>信義市場</h1><div class="card">偵探社已經出發辦案了，這一場不開放中途加入。</div>`;return;
     }
     if(!me){
-      app.innerHTML=`<h1>清晨四點五十分的信義市場</h1><p class="mut">黑白切偵探社</p>
+      app.innerHTML=`<h1>清晨四點五十分的<br>信義市場</h1><p class="mut">黑白切偵探社</p>
       <div class="card"><label for="nm"><b>你的偵探暱稱</b></label><div style="height:8px"></div>
       <input id="nm" maxlength="16" autocomplete="nickname" placeholder="例如：生物老師小美">
       <div style="height:12px"></div><button id="join" style="width:100%">加入偵探社</button></div>`;
@@ -750,7 +750,7 @@ function player(room){
     }
     const R=ROLES[me.role];
     const roleCard=`<div class="card" style="border-top:8px solid var(--r-${me.role})">
-      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp?v=12201422" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
+      <img class="portrait" src="img/${PORTRAIT[me.role]}.webp?v=12210357" alt=""><div class="mut small">${esc(me.name)}，你的身分是</div><h2>${esc(R.name)}</h2>
       <span class="badge role-${me.role}">專長：${esc(R.sub)}</span><p>${esc(R.bg)}</p>
       <p class="small mut">你的線索只有你看得到。破案要靠大家把線索說出來、拼在一起。</p></div>`;
     const bgPack=`<div class="card"><h3>📘 第零號線索：你的背景知識</h3><p class="small mut">先讀一讀，等一下遇到相關的題目，會再提醒你對應的那一則。</p>${Q_CH.filter(i=>BG[me.role][CH[i].id]).map(i=>`<div class="clue" style="border-color:var(--r-${me.role})"><b>${Q_LABEL(CH[i].id)}</b><br>${esc(BG[me.role][CH[i].id])}</div>`).join('')}</div>`;
@@ -787,7 +787,7 @@ function player(room){
 
 /* ============================== 啟動 ============================== */
 function landing(){
-  app.innerHTML=`<h1>清晨四點五十分的信義市場</h1><p class="mut">黑白切偵探社・即時解謎</p>
+  app.innerHTML=`<h1>清晨四點五十分的<br>信義市場</h1><p class="mut">黑白切偵探社・即時解謎</p>
   <div class="card"><label for="rm"><b>輸入房號加入</b></label><div style="height:8px"></div>
   <input id="rm" inputmode="numeric" maxlength="4" placeholder="四位數房號"><div style="height:12px"></div>
   <button id="go" style="width:100%">加入</button></div>
